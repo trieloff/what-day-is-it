@@ -4,6 +4,7 @@
   "description": "An interactive 2D and WebXR explainer of thirty-eight calendars and the sky they look up at, or do not.",
   "homepage": "https://what-day-is-it.minivelos.workers.dev",
   "repository": "github:trieloff/what-day-is-it",
+  "license": "Apache-2.0",
   "private": true,
   "type": "module",
   "scripts": {

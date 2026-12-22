@@ -1,4 +1,7 @@
-This site is built on other people's work.
+What was made for this site is licensed under the Apache License, Version 2.0. The text is in
+vendor/APACHE-2.0.txt, the source at https://github.com/trieloff/what-day-is-it
+
+The rest is other people's work, and keeps the terms it came with.
 
 three.js 0.188.0 (vendor/three.js, tree-shaken and minified)
   The MIT License. Copyright (c) 2010-2026 three.js authors. https://threejs.org
@@ -23,8 +26,9 @@ Astronomy Engine 2.1.19 (vendor/astronomy.js, tree-shaken and minified)
 
 Calendar algorithms (js/cal/)
   Written in JavaScript for this site after Edward M. Reingold and Nachum Dershowitz, Calendrical
-  Calculations, 4th edition (Cambridge University Press, 2018), and their Common Lisp code, which is
-  licensed under the Apache License, Version 2.0: https://github.com/EdReingold/calendar-code2
+  Calculations, 4th edition (Cambridge University Press, 2018), and their Common Lisp code, to which
+  they retain all rights except as granted in the Apache License, Version 2.0 (vendor/APACHE-2.0.txt):
+  https://github.com/EdReingold/calendar-code2
   The Lisp code was also used to generate the test fixtures. Changes: rewritten, not translated line by
   line; Persian noon is taken at 52.5 degrees east; the Bengali calendar follows the 2019 reform.
   The Mongolian calendar and its constants are those of Svante Janson, Tibetan calendar mathematics

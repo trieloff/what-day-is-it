@@ -69,6 +69,10 @@ file name.
 ## Whose work this is
 
 The arithmetic follows Edward Reingold and Nachum Dershowitz, *Calendrical Calculations*. The planets come from Don
-Cross's Astronomy Engine, the third dimension from three.js, the letters from Ysabeau and Noto. The particulars, with
-licenses, are in [public/vendor/LICENSES.txt](public/vendor/LICENSES.txt). The sources for the stories stand under each
-of them on the page.
+Cross's Astronomy Engine, the third dimension from three.js, the letters from Ysabeau and Noto. The sources for the
+stories stand under each of them on the page.
+
+## License
+
+[Apache License 2.0](LICENSE) for what was made here. Libraries, fonts, and pictures keep the terms they came with, and
+those are listed in [public/vendor/LICENSES.txt](public/vendor/LICENSES.txt).
