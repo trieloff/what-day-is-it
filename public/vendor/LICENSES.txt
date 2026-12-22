@@ -1,0 +1,49 @@
+This site is built on other people's work.
+
+three.js 0.188.0 (vendor/three.js, tree-shaken and minified)
+  The MIT License. Copyright (c) 2010-2026 three.js authors. https://threejs.org
+
+Astronomy Engine 2.1.19 (vendor/astronomy.js, tree-shaken and minified)
+  The MIT License. Copyright (c) 2019-2023 Don Cross <cosinekitty@gmail.com>. https://github.com/cosinekitty/astronomy
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+  associated documentation files (the "Software"), to deal in the Software without restriction,
+  including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+  and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+  subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial
+  portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+  LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN
+  NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+  WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+  SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Calendar algorithms (js/cal/)
+  Written in JavaScript for this site after Edward M. Reingold and Nachum Dershowitz, Calendrical
+  Calculations, 4th edition (Cambridge University Press, 2018), and their Common Lisp code, which is
+  licensed under the Apache License, Version 2.0: https://github.com/EdReingold/calendar-code2
+  The Lisp code was also used to generate the test fixtures. Changes: rewritten, not translated line by
+  line; Persian noon is taken at 52.5 degrees east; the Bengali calendar follows the 2019 reform.
+  The Mongolian calendar and its constants are those of Svante Janson, Tibetan calendar mathematics
+  (arXiv:1401.6285). Mars time follows Allison and McEwen (2000), as published by NASA for Mars24.
+
+Fonts (fonts/)
+  Ysabeau, copyright 2023 The Ysabeau Project Authors, and subsets of the Noto fonts, Amiri, Frank Ruhl
+  Libre, Tiro Devanagari Sanskrit, and Shippori Mincho, under the SIL Open Font License 1.1. See
+  fonts/OFL.txt. Among the Noto fonts: Serif Armenian, Serif Bengali, Serif Ethiopic, Serif Myanmar,
+  Serif Tamil, Serif Tibetan, Sans Cherokee, Sans Coptic, Sans Cuneiform, Sans Egyptian Hieroglyphs,
+  Sans Mayan Numerals, and Sans Mongolian, copyright The Noto Project Authors and Google Inc., and Serif
+  JP, KR, and SC, copyright Adobe. The emblems on the coins are outlines from the same fonts, or drawn.
+
+Data
+  Stars: Yale Bright Star Catalogue, 5th edition, public domain.
+  Coastlines: Natural Earth 1:110m, public domain.
+
+Pictures (img/)
+  All in the public domain, from Wikimedia Commons, cropped and, but for two, reduced to one color:
+  Feb1712.jpg, Soviet calendar 1930 color.jpg, Roman-calendar.png, Codex Borbonicus (p. 13).jpg,
+  Sequoyah.jpg (lithograph by Lehman and Duval), Clock Tower from Su Song's Book desmear.JPG,
+  George Eastman 7.jpg (B. C. Forbes, New York, 1917).

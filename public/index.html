@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What day is it? Thirty-six calendars, one dial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="It depends on whom you ask. Thirty-six calendars on one dial, with the Earth as its hand: move through time, see which of them look up at the Sun, the Moon, or Mars, and step inside with a headset.">
+<meta name="theme-color" content="#17347d">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="What day is it?">
+<meta property="og:description" content="It depends on whom you ask. Thirty-six calendars on one dial, every one of them certain.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
+<link rel="modulepreload" href="/js/main.js">
+<link rel="modulepreload" href="/vendor/astronomy.js">
+<link rel="modulepreload" href="/js/astro.js">
+<link rel="modulepreload" href="/js/store.js">
+<link rel="modulepreload" href="/js/rings.js">
+<link rel="modulepreload" href="/js/data/emblems.js">
+<link rel="modulepreload" href="/js/data/about.js">
+<link rel="modulepreload" href="/js/cal/index.js">
+<link rel="modulepreload" href="/js/cal/solar.js">
+<link rel="modulepreload" href="/js/cal/lunar.js">
+<link rel="modulepreload" href="/js/cal/eastasian.js">
+<link rel="modulepreload" href="/js/cal/indic.js">
+<link rel="modulepreload" href="/js/cal/counts.js">
+<link rel="modulepreload" href="/js/cal/odd.js">
+<link rel="modulepreload" href="/js/view/dial.js">
+<link rel="modulepreload" href="/js/view/stage.js">
+<script defer src="/js/guard.js"></script>
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#written">Skip the dial</a>
+<header class="top">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="4.2"/><path d="M12 0v9"/></svg>Thirty-six dates</a>
+  <nav aria-label="Sections">
+    <a href="#written">Written out</a>
+    <a href="#you">Your birthdays</a>
+    <a href="#vote">The vote</a>
+    <a href="#ahead-section">Red-letter days</a>
+    <a href="#family">Family</a>
+    <a href="#newyears">New years</a>
+    <a href="#week">The week</a>
+    <a href="#oddities">Oddities</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top" class="stage" aria-label="The dial">
+    <div id="space" hidden></div>
+    <div id="panel" class="panel" aria-live="off">
+      <div class="story">
+        <h1>What day is&nbsp;it?</h1>
+        <p>It depends on whom you ask. Here are thirty&#8209;six calendars, every one of them certain.</p>
+        <noscript><p>The dial is drawn by your browser, and needs JavaScript to do it.</p></noscript>
+      </div>
+    </div>
+
+    <div class="centre" id="centre">
+      <canvas id="dial" tabindex="0" role="img" aria-label="Thirty-six concentric calendar rings around the solar system. Arrow keys move time by a day, up and down by a month, Page Up and Page Down by a year. The same dates are listed beside the dial."></canvas>
+      <div class="corner tl" id="moon"></div>
+      <div class="corner tr" id="season"></div>
+      <div class="corner bl"><div id="ruler"></div><button type="button" id="measured" class="quiet small" aria-pressed="false">True distances</button></div>
+      <div class="corner br">
+        <div id="xr" class="xr"></div>
+        <div class="seg" role="group" aria-label="View">
+          <button type="button" id="view-dial" aria-pressed="true">Flat</button>
+          <button type="button" id="view-space" aria-pressed="false">In space</button>
+        </div>
+      </div>
+      <div id="tip" class="tip" hidden></div>
+    </div>
+
+    <div class="side">
+      <div class="filter">
+        <p id="bodies-label">Which calendars look up at <b id="body-name" class="blank">…</b></p>
+        <div id="bodies" role="group" aria-label="Which calendars look up at"></div>
+        <div id="body-note" hidden></div>
+      </div>
+      <div id="dates" class="dates" role="group" aria-label="The same day in thirty-six calendars"></div>
+      <p class="key" aria-hidden="true"><span><i class="swatch sun"></i>Sun</span><span><i class="swatch moon"></i>Moon</span><span><i class="swatch both"></i>both</span><span><i class="swatch count"></i>neither</span><span><i class="swatch mars"></i>Mars</span></p>
+    </div>
+  </section>
+
+  <section id="written" class="written">
+    <h2>Written out in full</h2>
+    <p class="lede">The day above, as each calendar would put it, in its own script and numerals where it has them. Metal for those in use on that day; enamel for the retired and the not yet born.</p>
+    <ul id="wall" class="wall"></ul>
+  </section>
+
+  <section id="you" class="you">
+    <h2>You have more birthdays than you think</h2>
+    <div class="you-wrap">
+      <form id="born" class="born">
+        <label for="born-date">When were you born?</label>
+        <input type="date" id="born-date" min="1000-01-01" max="2100-12-31" required>
+        <p id="borrow">Or borrow a birthday: </p>
+        <p class="quietly">Worked out on your own machine. Nothing is sent, and nothing is kept.</p>
+      </form>
+      <div id="born-answer" class="born-answer" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="vote" class="vote">
+    <div class="head">
+      <h2>Put it to the vote</h2>
+      <p class="lede">What day of the month is it? Every calendar in use has one vote. Whoever starts a month at the new Moon is really counting her age, so the Moon’s party always votes as a bloc. Retired calendars may watch.</p>
+    </div>
+    <div id="ballot" class="ballot"></div>
+    <p id="result" class="result"></p>
+    <p id="abstain" class="abstain"></p>
+  </section>
+
+  <section id="ahead-section" class="ahead">
+    <div class="head">
+      <h2>Red-letter days</h2>
+      <p class="lede">Scribes marked the feasts in vermilion, which is where the phrase comes from. These are the next ones after the day on the dial.</p>
+      <button type="button" id="ahead-only" class="quiet"></button>
+    </div>
+    <ol id="ahead" class="days"></ol>
+  </section>
+
+  <section id="family" class="family-section">
+    <h2>Who had it from whom</h2>
+    <p class="lede">Most calendars are second-hand. Two rivers supplied nearly all of them: the Nile sent the solar year to Rome, and the Euphrates sent the leap month to Jerusalem. China, Mesoamerica, and Java made their own. The rest are improvements.</p>
+    <div class="family-wrap">
+      <div id="family-chart" class="scroller" tabindex="0" role="group" aria-label="Family chart, scrollable"></div>
+      <div id="family-note" class="family-note"></div>
+    </div>
+  </section>
+
+  <section id="newyears" class="newyears">
+    <h2>Where the year begins</h2>
+    <p class="lede">From left to right, the seasons, from one December solstice to the next. From top to bottom, <span id="newyears-span">sixty years</span>. Calendars tied to the Sun drop a plumb line. Those that keep the Moon as well stagger inside a month. Without a leap day the line leans, and without a leap month it runs away altogether. Mars is not even trying.</p>
+    <div class="newyears-wrap">
+      <div class="axis" aria-hidden="true"><span>December <i>solstice</i></span><span>March <i>equinox</i></span><span>June <i>solstice</i></span><span>September <i>equinox</i></span><span></span></div>
+      <ul id="newyears-chart" class="nychart"></ul>
+      <div id="newyears-tip" class="tip" hidden></div>
+    </div>
+  </section>
+
+  <section id="week" class="week">
+    <h2>The week is a planetarium</h2>
+    <div class="week-wrap">
+      <div>
+        <p>Seven bodies move against the stars, and antiquity stacked them by speed, slowest on top: Saturn, Jupiter, Mars, Sun, Venus, Mercury, Moon. Each hour of the day was given to one of them in turn. Twenty-four hours are three rounds and three over, so the first hour of the next day belongs to the body three places on. That is why Mars follows the Moon, and why Tuesday follows Monday from Stockholm to Bali.</p>
+        <p id="week-now" class="week-now"></p>
+        <p class="quietly">Press a planet to see its day on every ring of the dial.</p>
+      </div>
+      <div id="heptagram" class="heptagram"></div>
+    </div>
+    <div class="scroller" tabindex="0" role="group" aria-label="Names of the weekdays, scrollable"><table id="week-table"></table></div>
+    <div class="eighth">
+      <div id="posts" class="posts"></div>
+      <div>
+        <h3>And on the eighth day</h3>
+        <p>Rome had a week of eight days and lettered them A to H, for the market. Burma has one still, and it is the same week as everybody else’s with Wednesday cut in two. The morning is Mercury’s. The afternoon belongs to Rāhu, who swallows the Moon at eclipses and has no day of his own in India. At a pagoda each of the eight has its corner of the compass, a post, and an animal, and visitors pour water over their own.</p>
+        <p id="post-now" class="week-now"></p>
+        <p>Bishop <span class="sc">Jón Ögmundsson</span> of Hólar went the other way. In the twelfth century he took the pagan gods out of the Icelandic week. He took out the Sun and the Moon as well, but those came back.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="oddities" class="oddities">
+    <h2>Things that happened to time</h2>
+    <div id="facts" class="facts"></div>
+  </section>
+
+  <section id="method" class="method">
+    <h2>How the dates are worked out</h2>
+    <div class="columns">
+      <p>Everything is computed in your browser, from one running day count. The arithmetic follows <span class="sc">Edward Reingold</span> and <span class="sc">Nachum Dershowitz</span>, <i>Calendrical Calculations,</i> fourth edition, and has been checked against their own published program on 404 days between 4714 BC and 3501, with 517 more for the Tamil months. New Moons, solstices, planets, and the sunsets of Babylon and Chennai come from <span class="sc">Don Cross</span>’s Astronomy Engine. Where a new Moon falls so close to midnight that programs disagree about the Chinese month, the tables of the Hong Kong Observatory decide.</p>
+      <p>A day here runs from midnight to midnight, Universal Time. Hebrew, Islamic, and Babylonian days begin at sunset; the date shown is the one that holds in daylight. The Islamic calendar is the tabular one. The Hindu calendars follow the <i>Sūrya Siddhānta</i> with sunrise at Ujjain, and a printed almanac from another city may differ by a day. The Bengali calendar is that of Bangladesh, the Tibetan that of the Phugpa school, and the Mongolian that of <span class="sc">Ishbaljir,</span> with the constants published by <span class="sc">Svante Janson.</span></p>
+      <p>The oddities needed less mathematics and more reading. Kodak and the ’Pataphysicians cut up the Gregorian year in their own ways, and Sweden is Julian with the accident of 1700 to 1712 built in. The Cherokee months are the twelve European ones under Cherokee names. The market days of Rome run on from a list written on a wall at Pompeii. Mars keeps the time of its own prime meridian after <span class="sc">Allison</span> and <span class="sc">McEwen,</span> with <span class="sc">Gangale</span>’s months, and is given the sol that is under way at noon in Greenwich.</p>
+      <p>Every calendar has been run backwards and forwards without mercy, so the page will quote you a French Republican date for the fall of Troy. The list marks those that were not in use at the time. Before 1645 China used average rather than true positions of the Sun, and real dates can be a day or a leap month away from the ones shown.</p>
+      <p>The planets stand at their true angles. Their distances are ranked, not measured, because at true scale there is hardly room to see the Earth; the button beside the dial shows how little. Uranus and Neptune are missing because they were found too late to be given a weekday.</p>
+    </div>
+    <p class="src">Sources: <a href="https://github.com/EdReingold/calendar-code2">calendar-code2</a>, <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, <a href="https://www.hko.gov.hk/en/gts/time/conversion.htm">Hong Kong Observatory</a>, <a href="https://www2.math.uu.se/~svantejs/papers/calendars/iceland.pdf">Svante Janson on the Icelandic calendar</a> and <a href="https://arxiv.org/abs/1401.6285">on the Tibetan and Mongolian ones</a>, <a href="https://www.giss.nasa.gov/tools/mars24/help/algorithm.html">NASA on telling the time on Mars</a>, <a href="https://dare.uva.nl/id/0281f463-9e7f-4ce7-b805-d4016dd5c429">Hunger and de Jong on the last cuneiform almanac</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9821873/">Šprajc and others on the 260-day count</a>, <a href="https://www.cambridge.org/core/journals/africa/article/abs/forty-days-the-akan-calendar/B35D42B8CA25279AF8D0894ADC26C372">Bartle on the Akan calendar</a>, <a href="https://www.ndl.go.jp/koyomi/e/">National Diet Library</a>, and the Wikipedia article on each calendar, above all those on the <a href="https://en.wikipedia.org/wiki/Mongolian_calendar">Mongolian</a> and the <a href="https://en.wikipedia.org/wiki/Cherokee_calendar">Cherokee</a> calendar and the <a href="https://en.wikipedia.org/wiki/Eight-day_week">eight-day week</a>. Type: Ysabeau by Christian Thalmann, and Noto.</p>
+    <p class="src">Pictures, all in the public domain and all by way of Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Feb1712.jpg">the almanac of 1712</a>, <a href="https://commons.wikimedia.org/wiki/File:Soviet_calendar_1930_color.jpg">the Soviet sheet for 1930</a>, <a href="https://commons.wikimedia.org/wiki/File:Roman-calendar.png">the wall at Antium</a>, <a href="https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._13).jpg">the Codex Borbonicus</a>, <a href="https://commons.wikimedia.org/wiki/File:Sequoyah.jpg">Sequoyah</a>, <a href="https://commons.wikimedia.org/wiki/File:Clock_Tower_from_Su_Song&#39;s_Book_desmear.JPG">the clock of Su Song</a>, and <a href="https://commons.wikimedia.org/wiki/File:George_Eastman_7.jpg">George Eastman</a>. Those in one color are printed in ours.</p>
+  </section>
+</main>
+
+<div id="timebar" class="timebar" role="region" aria-label="Time"></div>
+<p id="announce" class="visually-hidden" aria-live="polite"></p>
+</body>
+</html>

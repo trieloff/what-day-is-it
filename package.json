@@ -1,0 +1,12 @@
+{
+  "name": "twenty-six-dates",
+  "version": "2.0.0",
+  "description": "An interactive 2D and WebXR explainer of thirty-six calendars and the sky they look up at, or do not.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/",
+    "start": "node tools/serve.mjs",
+    "deploy": "cf deploy ./public"
+  }
+}

@@ -1,0 +1,550 @@
+{
+ "source": "Wikipedia, Darian calendar (Important dates in Martian history) and Timekeeping on Mars (Dates of Martian seasons)",
+ "landings": [
+  {
+   "event": "Mariner 4 flyby",
+   "utc": [
+    1965,
+    7,
+    15,
+    1.0158333333333334
+   ],
+   "darian": "26 Taurus 189",
+   "msd": 32539
+  },
+  {
+   "event": "Mariner 6 flyby",
+   "utc": [
+    1969,
+    7,
+    31,
+    5.318611111111111
+   ],
+   "darian": "15 Cancer 191",
+   "msd": 33977
+  },
+  {
+   "event": "Mariner 7 flyby",
+   "utc": [
+    1969,
+    8,
+    5,
+    5.0136111111111115
+   ],
+   "darian": "20 Cancer 191",
+   "msd": 33982
+  },
+  {
+   "event": "Mariner 9 entered orbit",
+   "utc": [
+    1971,
+    11,
+    13,
+    18
+   ],
+   "darian": "20 Kanya 192",
+   "msd": 34790
+  },
+  {
+   "event": "Mars 3 contact lost 15 seconds after landing",
+   "utc": [
+    1971,
+    12,
+    2,
+    13.866666666666667
+   ],
+   "darian": "11 Libra 192",
+   "msd": 34809
+  },
+  {
+   "event": "Mars 5 entered orbit",
+   "utc": [
+    1974,
+    2,
+    12,
+    15.75
+   ],
+   "darian": "12 Sagittarius 194",
+   "msd": 35590
+  },
+  {
+   "event": "Mars 6 landing, contact lost after 224 seconds",
+   "utc": [
+    1974,
+    3,
+    12,
+    9.184722222222222
+   ],
+   "darian": "11 Dhanus 194",
+   "msd": 35617
+  },
+  {
+   "event": "Viking 1 landing",
+   "utc": [
+    1976,
+    7,
+    20,
+    11.883333333333333
+   ],
+   "darian": "14 Mina 195",
+   "msd": 36455
+  },
+  {
+   "event": "Viking 2 landing",
+   "utc": [
+    1976,
+    9,
+    3,
+    22.966666666666665
+   ],
+   "darian": "3 Mesha 195",
+   "msd": 36500
+  },
+  {
+   "event": "Mars Pathfinder landing",
+   "utc": [
+    1997,
+    7,
+    4,
+    16.95
+   ],
+   "darian": "26 Taurus 206",
+   "msd": 43905
+  },
+  {
+   "event": "Mars Pathfinder rover Sojourner contact lost",
+   "utc": [
+    1997,
+    9,
+    27,
+    10.383333333333333
+   ],
+   "darian": "25 Mithuna 206",
+   "msd": 43987
+  },
+  {
+   "event": "Mars Global Surveyor entered orbit",
+   "utc": [
+    1997,
+    9,
+    11,
+    1.2833333333333332
+   ],
+   "darian": "9 Mithuna 206",
+   "msd": 43971
+  },
+  {
+   "event": "Mars Climate Orbiter destroyed entering atmosphere",
+   "utc": [
+    1999,
+    9,
+    23,
+    9.083333333333334
+   ],
+   "darian": "8 Karka 207",
+   "msd": 44694
+  },
+  {
+   "event": "Mars Polar Lander impact",
+   "utc": [
+    1999,
+    12,
+    3,
+    20.25
+   ],
+   "darian": "21 Simha 207",
+   "msd": 44763
+  },
+  {
+   "event": "2001 Mars Odyssey entered orbit",
+   "utc": [
+    2001,
+    10,
+    24,
+    2.3
+   ],
+   "darian": "24 Simha 208",
+   "msd": 45435
+  },
+  {
+   "event": "Mars Express entered orbit",
+   "utc": [
+    2003,
+    12,
+    25,
+    3
+   ],
+   "darian": "16 Tula 209",
+   "msd": 46206
+  },
+  {
+   "event": "Beagle 2 lander impact",
+   "utc": [
+    2003,
+    12,
+    25,
+    3.9
+   ],
+   "darian": "16 Tula 209",
+   "msd": 46206
+  },
+  {
+   "event": "MER-A Spirit landing",
+   "utc": [
+    2004,
+    1,
+    4,
+    4.583333333333333
+   ],
+   "darian": "26 Tula 209",
+   "msd": 46216
+  },
+  {
+   "event": "MER-B Opportunity landing",
+   "utc": [
+    2004,
+    1,
+    25,
+    5.083333333333333
+   ],
+   "darian": "18 Scorpius 209",
+   "msd": 46236
+  },
+  {
+   "event": "Mars Reconnaissance Orbiter entered orbit",
+   "utc": [
+    2006,
+    3,
+    10,
+    21.4
+   ],
+   "darian": "20 Dhanus 211",
+   "msd": 46991
+  },
+  {
+   "event": "Phoenix landing",
+   "utc": [
+    2008,
+    5,
+    25,
+    23.9
+   ],
+   "darian": "25 Kumbha 212",
+   "msd": 47777
+  },
+  {
+   "event": "MSL Curiosity landing",
+   "utc": [
+    2012,
+    8,
+    6,
+    5.283333333333333
+   ],
+   "darian": "13 Rishabha 214",
+   "msd": 49269
+  },
+  {
+   "event": "MAVEN entered orbit",
+   "utc": [
+    2014,
+    9,
+    22,
+    2.4
+   ],
+   "darian": "18 Cancer 215",
+   "msd": 50025
+  },
+  {
+   "event": "Mars Orbiter Mission entered orbit",
+   "utc": [
+    2014,
+    9,
+    24,
+    2
+   ],
+   "darian": "20 Cancer 215",
+   "msd": 50027
+  },
+  {
+   "event": "ExoMars Trace Gas Orbiter entered orbit, Schiaparelli EDM lander impact",
+   "utc": [
+    2016,
+    10,
+    19,
+    15.4
+   ],
+   "darian": "3 Simha 216",
+   "msd": 51348
+  },
+  {
+   "event": "InSight landing, Mars Cube One flyby",
+   "utc": [
+    2018,
+    11,
+    26,
+    19.883055555555558
+   ],
+   "darian": "26 Kanya 217",
+   "msd": 51511
+  },
+  {
+   "event": "Perseverance landing",
+   "utc": [
+    2021,
+    2,
+    18,
+    20.916666666666668
+   ],
+   "darian": "13 Sagittarius 219",
+   "msd": 52304
+  }
+ ],
+ "years": [
+  [
+   0,
+   1953,
+   5,
+   24
+  ],
+  [
+   1,
+   1955,
+   4,
+   11
+  ],
+  [
+   2,
+   1957,
+   2,
+   26
+  ],
+  [
+   3,
+   1959,
+   1,
+   14
+  ],
+  [
+   4,
+   1960,
+   12,
+   1
+  ],
+  [
+   5,
+   1962,
+   10,
+   19
+  ],
+  [
+   6,
+   1964,
+   9,
+   5
+  ],
+  [
+   7,
+   1966,
+   7,
+   24
+  ],
+  [
+   8,
+   1968,
+   6,
+   10
+  ],
+  [
+   9,
+   1970,
+   4,
+   28
+  ],
+  [
+   10,
+   1972,
+   3,
+   15
+  ],
+  [
+   11,
+   1974,
+   1,
+   31
+  ],
+  [
+   12,
+   1975,
+   12,
+   19
+  ],
+  [
+   13,
+   1977,
+   11,
+   5
+  ],
+  [
+   14,
+   1979,
+   9,
+   23
+  ],
+  [
+   15,
+   1981,
+   8,
+   10
+  ],
+  [
+   16,
+   1983,
+   6,
+   28
+  ],
+  [
+   17,
+   1985,
+   5,
+   15
+  ],
+  [
+   18,
+   1987,
+   4,
+   1
+  ],
+  [
+   19,
+   1989,
+   2,
+   16
+  ],
+  [
+   20,
+   1991,
+   1,
+   4
+  ],
+  [
+   21,
+   1992,
+   11,
+   21
+  ],
+  [
+   22,
+   1994,
+   10,
+   9
+  ],
+  [
+   23,
+   1996,
+   8,
+   26
+  ],
+  [
+   24,
+   1998,
+   7,
+   14
+  ],
+  [
+   25,
+   2000,
+   5,
+   31
+  ],
+  [
+   26,
+   2002,
+   4,
+   18
+  ],
+  [
+   27,
+   2004,
+   3,
+   5
+  ],
+  [
+   28,
+   2006,
+   1,
+   21
+  ],
+  [
+   29,
+   2007,
+   12,
+   9
+  ],
+  [
+   30,
+   2009,
+   10,
+   26
+  ],
+  [
+   31,
+   2011,
+   9,
+   13
+  ],
+  [
+   32,
+   2013,
+   7,
+   31
+  ],
+  [
+   33,
+   2015,
+   6,
+   18
+  ],
+  [
+   34,
+   2017,
+   5,
+   5
+  ],
+  [
+   35,
+   2019,
+   3,
+   23
+  ],
+  [
+   36,
+   2021,
+   2,
+   7
+  ],
+  [
+   37,
+   2022,
+   12,
+   26
+  ],
+  [
+   38,
+   2024,
+   11,
+   12
+  ],
+  [
+   39,
+   2026,
+   9,
+   30
+  ],
+  [
+   40,
+   2028,
+   8,
+   17
+  ]
+ ]
+}
