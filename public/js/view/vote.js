@@ -31,7 +31,7 @@ const UPENDED = {
   spot: (d, h) => [38 + h, (d - 1) * 25 + 1],
   crown: (d, h) => ({ x: 0, y: (d - 1) * 25 - 0.5, width: h + 42, height: 26 }),
 };
-const MOON = ['islamic', 'babylonian', 'hebrew', 'hindu', 'tibetan', 'mongolian', 'chinese', 'korean', 'japanese'];
+const MOON = ['islamic', 'attic', 'macedonian', 'babylonian', 'hebrew', 'hindu', 'tibetan', 'mongolian', 'chinese', 'korean', 'japanese'];
 
 const WHY = {
   roman: 'counts down, not up', iso: 'has no months', eightday: 'has a market to go to', balinese: 'has ten answers', akan: 'has names, not numbers',

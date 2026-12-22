@@ -67,6 +67,13 @@ export function coptic(n) {
   return [...String(n)].map((c, i, a) => (c === '0' ? '' : `${rows[a.length - 1 - i][c - 1]}\u0305`)).join('');
 }
 
+/** Greek letters, smallest first, as the mints of Syria wrote them: 161 is ΑΞΡ. */
+export function greek(n) {
+  if (n <= 0 || n > 9999) return String(n);
+  const rows = ['ΑΒΓΔΕϜΖΗΘ', 'ΙΚΛΜΝΞΟΠϘ', 'ΡΣΤΥΦΧΨΩϠ', 'ΑΒΓΔΕϜΖΗΘ'].map((r) => [...r]);
+  return [...String(n)].reverse().map((c, i) => (c === '0' ? '' : `${i === 3 ? '͵' : ''}${rows[i][c - 1]}`)).join('');
+}
+
 /** Egyptian: strokes, hobbles, coils and lotuses. */
 export function egyptian(n) {
   const sets = [

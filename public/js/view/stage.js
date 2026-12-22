@@ -1,6 +1,6 @@
 // The two columns beside the dial: the question (or the explanation, or one calendar
 // in detail) on the left; on the right, a coin for everything in the sky one can
-// count by, and the thirty-six dates.
+// count by, and the thirty-eight dates.
 
 import { state, set, listen, day, todayJdn, travel } from '../store.js';
 import { ALPHABETICAL, ORDER, BY_ID, feastsBetween, nextFeast } from '../cal/index.js';
@@ -234,7 +234,7 @@ export function verdict(id) {
   const c = ORDER.filter((x) => ABOUT[x.id].sky.includes(id)).length;
   const n = ORDER.filter((x) => dayFor(x.id, id)).length;
   const it = id === 'stars' ? 'them' : 'it';
-  if (id === 'nothing') return `${upper(words(c))} of thirty-six.`;
+  if (id === 'nothing') return `${upper(words(c))} of ${words(ORDER.length)}.`;
   const i = RULERS.indexOf(id);
   const today = weekday(day()) === i;
   return `${upper(words(c))} ${c === 1 ? 'counts' : 'count'} by ${it}.${n ? ` ${upper(words(n))} name a day for ${it}, ${today ? 'and this is the day' : `${dayName(i)} in English`}.` : ''}`;

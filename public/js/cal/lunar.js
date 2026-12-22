@@ -1,9 +1,8 @@
 // Calendars of the crescent: Islamic (Moon only), Hebrew and Babylonian (Moon and Sun).
 
 import { mod, div, memo, julianToJdn } from './math.js';
-import {
-  lunationAt, newMoon, sunsetAfter, moonsetAfter, moonPhase, SYNODIC_MONTH,
-} from '../astro.js';
+import { crescentMonths } from './crescent.js';
+import { SYNODIC_MONTH } from '../astro.js';
 import { on, rule } from './solar.js';
 import * as num from './numerals.js';
 
@@ -155,29 +154,7 @@ const BAB = ['Nisanu', 'Ayyaru', 'Simanu', 'Dumuzu', 'Abu', 'Ululu', 'Tashritu',
   'Kislimu', 'Tebetu', 'Shabatu', 'Addaru'];
 const BAB_SIGN = ['𒌗𒁈', '𒌗𒄞', '𒌗𒋞', '𒌗𒋗', '𒌗𒉈', '𒌗𒆥', '𒌗𒇯', '𒌗𒀳', '𒌗𒃶', '𒌗𒀊', '𒌗𒍪', '𒌗𒊺'];
 
-/** Was the crescent visible from Babylon on the evening before day `jdn`? */
-const crescent = memo((jdn) => {
-  const noon = jdn - 1 - BABYLON.lon / 360; // local mean noon of the previous day
-  const set = sunsetAfter(noon, BABYLON.lat, BABYLON.lon, BABYLON.h);
-  if (set === null) return false;
-  const phase = moonPhase(set);
-  if (phase <= 0 || phase >= 90) return false;
-  if (newMoon(lunationAt(set)) > set - 1) return false; // at least a day old
-  const moonset = moonsetAfter(set, BABYLON.lat, BABYLON.lon, BABYLON.h);
-  return moonset !== null && moonset - set > 48 / 1440 && moonset - set < 0.5;
-});
-/** First day of the Babylonian month that follows new moon number k. */
-const babStart = memo((k) => {
-  let d = Math.floor(newMoon(k) + 0.5);
-  while (!crescent(d)) d += 1;
-  return d;
-});
-const babMonthOf = (jdn) => {
-  let k = lunationAt(jdn + 1);
-  while (babStart(k) > jdn) k -= 1;
-  while (babStart(k + 1) <= jdn) k += 1;
-  return k;
-};
+const { start: babStart, monthOf: babMonthOf } = crescentMonths(BABYLON);
 /** Months elapsed at the start of Seleucid year y, on the fixed 19-year pattern. */
 const babElapsed = (y) => div(235 * (y - 1) + 13, 19);
 
@@ -194,7 +171,7 @@ const babSeg = memo((k) => {
     start, end: babStart(k + 1), y, m, leap, name, short: `${['Nis', 'Ayy', 'Sim', 'Dum', 'Abu', 'Ulu', 'Tash', 'Ara', 'Kis', 'Teb', 'Sha', 'Add'][m - 1]}${leap ? ' II' : ''}`, first: pos === 1, year: y > 0 ? `${y} SE` : `${1 - y} before SE`,
   };
 });
-const babylonianSeg = (jdn) => babSeg(babMonthOf(jdn));
+export const babylonianSeg = (jdn) => babSeg(babMonthOf(jdn));
 
 export const babylonian = {
   id: 'babylonian',

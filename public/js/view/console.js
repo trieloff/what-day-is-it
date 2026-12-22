@@ -15,7 +15,7 @@ import {
 import { where } from './ask.js';
 import { drawCoin, drawSign } from './coin.js';
 import {
-  dayName, strip, typo, away, upper,
+  dayName, strip, typo, away, upper, words,
 } from '../ui.js';
 
 const FONT = 'Ysabeau, "Gill Sans", sans-serif';
@@ -124,6 +124,14 @@ class Panel {
       });
       return y + Math.max(...columns.map((t) => c.measureText(t).width)) + 6;
     }
+    if (id === 'attic') { // cut like a decree: a square for every letter, and words broken wherever the row ends
+      const px = size * 0.62;
+      c.font = face(px);
+      const cell = c.measureText('Α').width;
+      const row = Math.floor(w / cell);
+      [...s.native].forEach((t, i) => c.fillText(t, x + (i % row) * cell, y + px * 0.9 + Math.floor(i / row) * cell * 1.08));
+      return y + px * 0.9 + (Math.ceil(s.native.length / row) - 1) * cell * 1.08 + 8;
+    }
     c.font = face(size);
     while (c.measureText(s.native).width > w && size > 34) { size -= 2; c.font = face(size); }
     c.direction = s.rtl ? 'rtl' : 'ltr';
@@ -179,7 +187,7 @@ export function createConsole({ scene, world, camera, renderer, touch, inside, s
     let y = p.text(`${upper(b.name)}?`, MARGIN + 88, 108, w - 88, 60, { weight: 760, line: 1.04 });
     y = p.text(verdict(b.id), MARGIN, y + 14, w, 36, { weight: 680, line: 1.2 });
     p.text(b.text, MARGIN, y + 14, w, 32, { room: H - 130 - y - 14 });
-    p.button('all', 'All thirty-six again', MARGIN, H - 92, 330, 62, () => chooseBody(null), { solid: true, size: 31 });
+    p.button('all', `All ${words(ALPHABETICAL.length)} again`, MARGIN, H - 92, 330, 62, () => chooseBody(null), { solid: true, size: 31 });
   }
   function paintCalendar(p, W, H) {
     const id = state.focus;

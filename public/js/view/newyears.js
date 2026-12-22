@@ -11,7 +11,7 @@ import { el, $, debounce } from '../ui.js';
 import { gregorianLabel, openCalendar } from './stage.js';
 import { coin } from './coin.js';
 
-const IDS = ['gregorian', 'iso', 'icelandic', 'persian', 'bengali', 'tamil', 'french', 'pataphysical', 'julian', 'coptic', 'ethiopian', 'chinese', 'korean', 'japanese', 'tibetan', 'mongolian', 'hebrew', 'babylonian', 'hindu', 'egyptian', 'armenian', 'maya', 'aztec', 'islamic', 'mars'];
+const IDS = ['gregorian', 'iso', 'icelandic', 'persian', 'bengali', 'tamil', 'french', 'pataphysical', 'julian', 'coptic', 'ethiopian', 'chinese', 'korean', 'japanese', 'tibetan', 'mongolian', 'hebrew', 'babylonian', 'macedonian', 'attic', 'hindu', 'egyptian', 'armenian', 'maya', 'aztec', 'islamic', 'mars'];
 const SPAN = 30; // years either side
 /** Position in the seasonal year: 0 and 1 are December solstices. */
 const season = (jdn) => mod(sunLonFast(jdn) - 270, 360) / 360;

@@ -1,4 +1,4 @@
-// The registry of all thirty-six calendars, and the generic questions one can
+// The registry of all thirty-eight calendars, and the generic questions one can
 // ask any of them: which months surround this day, what is celebrated next.
 
 import {
@@ -6,6 +6,7 @@ import {
   french, persian, bengaliCal, icelandic,
 } from './solar.js';
 import { islamic, hebrew, babylonian } from './lunar.js';
+import { attic, macedonian } from './greek.js';
 import { chinese, japanese, korean } from './eastasian.js';
 import { hindu, tamil, tibetan, mongolian, balinese } from './indic.js';
 import { maya, aztec, akan } from './counts.js';
@@ -16,7 +17,7 @@ import { swedish, fixed, soviet, pataphysical, cherokee, september, eightday, ma
 export const ORDER = [
   egyptian, armenian, coptic, ethiopian, french, persian, bengaliCal, tamil,
   roman, julian, swedish, gregorian, commonEra, cherokee, fixed, pataphysical, soviet, iso, icelandic,
-  islamic, babylonian, hebrew, hindu, tibetan, mongolian, chinese, korean, japanese,
+  islamic, attic, macedonian, babylonian, hebrew, hindu, tibetan, mongolian, chinese, korean, japanese,
   eightday, balinese, akan, aztec, maya, julianDay, september, mars,
 ];
 export const BY_ID = Object.fromEntries(ORDER.map((c) => [c.id, c]));

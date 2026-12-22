@@ -9,7 +9,7 @@ import { el, svg, reduced, loose } from '../ui.js';
 import { coin } from './coin.js';
 
 /** In the order they are asked: neighbours on the dial should not answer one after another. */
-const ROUND = ['ethiopian', 'hebrew', 'september', 'tamil', 'chinese', 'mars', 'persian', 'julian', 'mongolian', 'fixed', 'islamic', 'coptic',
+const ROUND = ['ethiopian', 'hebrew', 'september', 'tamil', 'attic', 'chinese', 'mars', 'persian', 'julian', 'macedonian', 'mongolian', 'fixed', 'islamic', 'coptic',
   'jd', 'japanese', 'pataphysical', 'balinese', 'tibetan', 'cherokee', 'maya', 'hindu', 'swedish', 'akan', 'korean', 'iso',
   'eightday', 'armenian', 'bengali', 'soviet', 'egyptian', 'aztec', 'icelandic', 'babylonian', 'french', 'roman', 'ce', 'gregorian'];
 const EVERY = 5200;

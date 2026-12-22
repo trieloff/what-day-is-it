@@ -8,6 +8,7 @@
 @font-face { font-family: Stand-in; src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Roboto'); font-weight: 300 600; size-adjust: 93.4%; ascent-override: 112.8%; descent-override: 30.9%; line-gap-override: 0%; }
 @font-face { font-family: Stand-in; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('Roboto Bold'), local('Arial'), local('Roboto'); font-weight: 601 800; size-adjust: 89.2%; ascent-override: 118.2%; descent-override: 32.4%; line-gap-override: 0%; }
 @font-face { font-family: N-armenian; src: url(/fonts/native/armenian.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: N-attic; src: url(/fonts/native/attic.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-babylonian; src: url(/fonts/native/babylonian.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-bengali; src: url(/fonts/native/bengali.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-cherokee; src: url(/fonts/native/cherokee.woff2) format('woff2'); font-display: swap; }
@@ -21,6 +22,7 @@
 @font-face { font-family: N-islamic; src: url(/fonts/native/islamic.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-japanese; src: url(/fonts/native/japanese.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-korean; src: url(/fonts/native/korean.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: N-macedonian; src: url(/fonts/native/macedonian.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-maya; src: url(/fonts/native/maya.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-mongolian; src: url(/fonts/native/mongolian.woff2) format('woff2'); font-display: swap; }
 @font-face { font-family: N-persian; src: url(/fonts/native/persian.woff2) format('woff2'); font-display: swap; }
@@ -366,7 +368,7 @@ main > section > h2 + .lede { padding-right: max(0px, 1360px - 36em); }
 .tile.off button:hover { background: var(--lapis); }
 .tile.off :focus-visible { outline-color: var(--text); }
 
-.n-armenian { font-family: N-armenian, Ysabeau; } .n-babylonian { font-family: N-babylonian, Ysabeau; } .n-bengali { font-family: N-bengali, Ysabeau; }
+.n-armenian { font-family: N-armenian, Ysabeau; } .n-attic { font-family: N-attic, Ysabeau; } .n-macedonian { font-family: N-macedonian, Ysabeau; } .n-babylonian { font-family: N-babylonian, Ysabeau; } .n-bengali { font-family: N-bengali, Ysabeau; }
 .n-cherokee { font-family: N-cherokee, Ysabeau; } .n-chinese { font-family: N-chinese, Ysabeau; } .n-coptic { font-family: N-coptic, Ysabeau; }
 .n-egyptian { font-family: N-egyptian, Ysabeau; } .n-eightday { font-family: N-eightday, Ysabeau; } .n-ethiopian { font-family: N-ethiopian, Ysabeau; }
 .n-hebrew { font-family: N-hebrew, Ysabeau; } .n-hindu { font-family: N-hindu, Ysabeau; } .n-islamic { font-family: N-islamic, Ysabeau; }
@@ -377,6 +379,12 @@ main > section > h2 + .lede { padding-right: max(0px, 1360px - 36em); }
 .n-maya { letter-spacing: .02em; }
 .n-september { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: -.04em; }
 .n-mongolian { writing-mode: vertical-lr; }
+/* cut like a decree: a square for every letter, no spaces, and words broken wherever the row ends */
+.n-attic { word-break: break-all; line-height: .96 !important; }
+.reply .n-attic { font-size: clamp(30px, 2.3vw, 42px); margin-bottom: 10px; }
+.reply .n-macedonian { font-size: clamp(29px, 2.2vw, 40px); line-height: 1.24; }
+.detail .n-attic { font-size: 31px; margin: 16px 0 12px; }
+.detail .n-macedonian { font-size: 30px; line-height: 1.3; }
 .reply .n-mongolian { font-size: 26px; line-height: 1.24; height: 148px; }
 .reply .n-soviet { font-size: 25px; line-height: 1.16; margin-bottom: 5px; }
 .reply :is(.n-tamil, .n-hindu) { font-size: clamp(29px, 2.2vw, 40px); line-height: 1.42; }
@@ -387,9 +395,13 @@ main > section > h2 + .lede { padding-right: max(0px, 1360px - 36em); }
 /* what each script needs to fill its tile, in hundredths of the tile's width */
 /* written downward: it takes the height that is left and may not ask for more */
 .tile .n-mongolian.big { flex: 1 1 0; min-height: 0; contain: size; align-self: stretch; align-content: center; line-height: 1.24; font-size: 19cqw; margin: 8px 0 6px; padding: 0; overflow-wrap: normal; }
+.tile .n-attic.big { font-size: 19.4cqi; }
+.tile.wide .n-macedonian.big { font-size: 8.4cqi; line-height: 1.22; }
 .tile .n-egyptian.big { font-size: 19.4cqi; line-height: 1.28; }
 .tile .n-chinese.big { font-size: 17cqi; }
-.tile .n-akan.big { font-size: 14.4cqi; }
+.tile .n-akan.big { font-size: 13cqi; } /* Nwonamemene */
+.tile .n-french.big { font-size: 15cqi; } /* Vendémiaire, Récompenses */
+.tile .n-pataphysical.big { font-size: 16.7cqi; } /* Décervelage */
 .tile .n-icelandic.big:not(.long) { font-size: 15.4cqi; }
 .tile .n-iso.big { font-size: 15.4cqi; white-space: nowrap; }
 .tile .n-bengali.big { font-size: 18.4cqi; line-height: 1.4; }
@@ -397,7 +409,8 @@ main > section > h2 + .lede { padding-right: max(0px, 1360px - 36em); }
 .tile .n-tamil.big { font-size: 8cqi; line-height: 1.42; }
 .tile .n-maya.big { font-size: 14cqi; }
 .tile .n-babylonian.big { font-size: 7.6cqi; }
-.tile :is(.n-japanese, .n-korean).big { font-size: 9.2cqi; }
+.tile .n-japanese.big { font-size: 17cqi; }
+.tile .n-korean.big { font-size: 15.4cqi; line-height: 1.34; }
 .tile .n-hindu.big { font-size: 8.6cqi; line-height: 1.5; }
 .tile .n-tibetan.big { font-size: 9.4cqi; line-height: 1.5; padding-top: .52em; }
 .n-chinese, .n-japanese { word-break: keep-all; }

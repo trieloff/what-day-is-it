@@ -3,7 +3,9 @@
 import { ORDER } from '../cal/index.js';
 import { ABOUT } from './about.js';
 import { dayFor } from './week.js';
+import { words, upper } from '../ui.js';
 
+const ALL = words(ORDER.length).replace('-', '\u2011'); // no break at the hyphen
 const following = (...kinds) => ORDER.map((c) => c.id).filter((id) => kinds.includes(ABOUT[id].follows));
 
 /** Each step sets the dial: which rings are lit, how fast time runs, what to look at. */
@@ -11,12 +13,12 @@ export const STORY = [
   {
     id: 'ask',
     title: 'What day is\u00a0it?',
-    text: 'It depends on whom you ask. Here are thirty‑six calendars, every one of them certain.',
+    text: `It depends on whom you ask. Here are ${ALL} calendars, every one of them certain.`,
     show: 'all', speed: 0, focus: 'gregorian',
   },
   {
     id: 'dial',
-    title: 'One day, thirty‑six rings',
+    title: `One day, ${ALL} rings`,
     text: 'Every ring is a calendar, and all of them describe the same day. The Earth is the hand. As it goes round the Sun, it crosses the month each calendar believes in. A ring swells where the hand meets it if somebody is using that calendar at the time. The thin ones are resting.',
     hint: 'Drag the Earth to move through time.',
     show: 'all', speed: 0, focus: 'gregorian',
@@ -42,7 +44,7 @@ export const STORY = [
   {
     id: 'both',
     title: 'Gold and silver try to keep both',
-    text: 'Eight calendars want months from the Moon and years from the Sun. They run behind for two or three years, then insert a whole extra month and jump ahead. Nineteen years hold 235 Moons almost exactly, which Babylon knew and everyone else eventually heard about.',
+    text: `${upper(words(following('both').length))} calendars want months from the Moon and years from the Sun. They run behind for two or three years, then insert a whole extra month and jump ahead. Nineteen years hold 235 Moons almost exactly. Babylon worked by it, <span class="sc">Meton</span> of Athens got the credit, and everyone else eventually heard about it.`,
     show: following('both'), speed: 365, focus: 'hebrew',
   },
   {
@@ -64,6 +66,13 @@ export const STORY = [
     text: 'Now and then somebody designs a better calendar, and one can tell from what is missing whom it was meant to annoy. The Republic took out the saints, Kodak the unequal months, the Soviets Sunday, ISO the months altogether, and Usenet took out October.',
     show: ['french', 'swedish', 'fixed', 'pataphysical', 'soviet', 'iso', 'september'], speed: 0, focus: 'fixed',
     link: ['#oddities', 'What came of it'],
+  },
+  {
+    id: 'greeks',
+    title: 'By way of the Greeks',
+    text: 'Three of these rings have the same seams, give or take a day, because Athens, Macedon, and Babylon all waited for the crescent. When Alexander’s successors settled in Babylon, they kept its months and only changed the names. What they learned there traveled on in both directions. Rome says it had its leap month from the Greeks, and India took the zodiac from them, with the names still on it.',
+    show: ['attic', 'macedonian', 'babylonian', 'roman', 'hindu'], speed: 0, focus: 'macedonian',
+    link: ['#oddities', 'The evidence'],
   },
   {
     id: 'kin',

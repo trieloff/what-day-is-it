@@ -79,7 +79,7 @@ export const ABOUT = {
     at: 'In Rome, to a man like Cicero,',
     use: 'Traditionally from the eighth century BC until Cæsar’s reform; the way of naming days lasted into the Middle Ages',
     how: 'Days are counted down, not up: so many before the Kalends, the Nones, or the Ides, with both ends included. These three were once new Moon, first quarter, and full. The months shown are Cæsar’s. Before him the year had 355 days, and the priests added a month when they saw fit.',
-    odd: 'Debts were due on the Kalends and written in a <i>kalendarium.</i> The word «calendar» is an account book.',
+    odd: 'Debts were due on the Kalends and written in a <i>kalendarium.</i> The word «calendar» is an account book. Of people who were never going to pay, <span class="sc">Augustus</span> used to say that they would do so on the Greek Kalends. The Greeks had none.',
   },
   julian: {
     follows: 'sun', sky: ['sun', 'moon'], year: 365.25, span: [-44, null],
@@ -158,6 +158,21 @@ export const ABOUT = {
     use: 'Purely lunar since 632, with numbered years since about 638',
     how: 'Twelve Moons and nothing else. The thirteenth month that other calendars use to catch up with the Sun was abolished, so the year has 354 or 355 days and every month travels backwards through the seasons. A month begins when the crescent is seen; this page uses the tabular rule, which is seldom off by more than a day.',
     odd: 'The numbered year was an administrative repair. A governor had complained that he could not tell which of the caliph’s letters was the latest.',
+  },
+  attic: {
+    follows: 'both', sky: ['moon', 'sun'], year: 365.2422, span: [-593, 485],
+    at: 'In the Agora of Athens',
+    status: ['', 'It went out with the old gods. Those who have taken them up again print it every year, feasts included.'],
+    use: 'From <span class="sc">Solon,</span> about 594 BC, at the latest; one of the last dates on record is the death of the philosopher <span class="sc">Proclus,</span> on 17 Mounichion 485',
+    how: 'A month begins with the first crescent, the year with the first month after midsummer, and when the Moon has fallen a month behind, Poseideon is held twice. The first ten days are counted up with the waxing Moon, the last ten down with the waning one. The very last is called «the old and the new,» because it is both. Every Greek city had months of its own, and no two of them agreed for long.',
+    odd: 'By the second century BC the city’s date and the Moon’s had drifted so far apart that documents gave both, one «according to the archon» and one «according to the god.» The god was the Moon.',
+  },
+  macedonian: {
+    follows: 'both', sky: ['moon', 'sun'], year: 365.24676, span: [-400, 200],
+    at: 'At Ai-Khanoum, on the Oxus,',
+    use: 'In Macedon since before anybody wrote about it; after <span class="sc">Alexander</span> from the Nile to the Yamuna, until about AD 200. The names were then lent to the Roman months and lasted in Syria into the sixth century',
+    how: 'The months Alexander grew up with. His successors in Babylon kept the calendar they found and put the names from home over it, so that Nisanu became Artemisios. They also counted the years from one fixed point, and when the first king died, the second simply went on. Until then a year had been known by whoever was in power, and nobody could say how long ago it was without a list.',
+    odd: 'The kingdom ended in 63 BC and the count did not. Jews in Yemen were still dating their marriage contracts by it in the nineteenth century, by which time it had passed the year 2150.',
   },
   babylonian: {
     follows: 'both', sky: ['moon', 'sun'], year: 365.24676, span: [-1750, 80],

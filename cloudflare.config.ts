@@ -3,7 +3,7 @@
 export default {
   accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
   worker: {
-    name: 'twenty-six-dates',
+    name: 'what-day-is-it',
     compatibilityDate: '2026-12-22',
     assets: { notFoundHandling: '404-page' },
   },

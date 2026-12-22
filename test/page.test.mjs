@@ -13,6 +13,7 @@ import { STORY } from '../public/js/data/story.js';
 import { WEEK_OF, RULERS, dayFor, rules, ownWeek } from '../public/js/data/week.js';
 import { beads } from '../public/js/rings.js';
 import { earthLonFast } from '../public/js/astro.js';
+import { words } from '../public/js/ui.js';
 
 const IDS = ORDER.map((c) => c.id);
 const sorted = (a) => [...a].sort();
@@ -20,7 +21,7 @@ const source = (f) => fs.readFileSync(new URL(`../public/js/${f}`, import.meta.u
 const listIn = (f, name) => [...new RegExp(`const ${name} = (?:new Set\\()?\\[([^\\]]+)\\]`).exec(source(f))[1].matchAll(/'([a-z]+)'/g)].map((m) => m[1]);
 
 test('every calendar has a description, a coin, and a lane in the family', () => {
-  assert.equal(IDS.length, 36);
+  assert.equal(IDS.length, 38);
   const bodies = BODIES.map((b) => b.id);
   assert.deepEqual(sorted(Object.keys(ABOUT)), sorted(IDS));
   for (const id of IDS) {
@@ -36,10 +37,19 @@ test('every calendar has a description, a coin, and a lane in the family', () =>
   for (const l of LINKS) assert.ok(LANE_BY_ID[l.from] && LANE_BY_ID[l.to], `${l.from} to ${l.to}`);
   assert.equal(new Set(LANES.map((l) => l.id)).size, LANES.length);
 });
+test('their number is the same wherever it is written out', () => {
+  const root = new URL('../', import.meta.url);
+  const count = /\b((?:twenty|thirty|forty|fifty)(?:-\w+)?) (?:\w+ )?(?:calendars?|dates|tiles)\b/gi;
+  for (const [file, times] of [['public/index.html', 8], ['public/404.html', 1], ['README.md', 3], ['package.json', 1], ['public/js/cal/index.js', 1], ['public/js/view/stage.js', 1], ['public/js/view/sections.js', 1]]) {
+    const text = fs.readFileSync(new URL(file, root), 'utf8').replace(/&#8209;/g, '-').replace(/\s+/g, ' ');
+    const said = [...text.matchAll(count)].map((m) => m[1].toLowerCase());
+    assert.deepEqual(said, Array(times).fill(words(IDS.length)), file);
+  }
+});
 test('the question goes round to everybody, and the mosaic comes out even', () => {
   assert.deepEqual(sorted(listIn('view/ask.js', 'ROUND')), sorted(IDS));
   assert.deepEqual(sorted(listIn('view/sections.js', 'WALL')), sorted(IDS));
-  const squares = IDS.length + listIn('view/sections.js', 'WIDE').length + 1; // and one is tall
+  const squares = IDS.length + listIn('view/sections.js', 'WIDE').length + listIn('view/sections.js', 'TALL').length;
   for (const columns of [2, 4, 6, 8]) assert.equal(squares % columns, 0, `${squares} squares in ${columns} columns`);
 });
 test('the story and the oddities refer to calendars and days that exist', () => {

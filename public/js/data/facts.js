@@ -1,5 +1,6 @@
 // Things that happened to time. Each can take the reader to its day.
 // img: [file, width, height, alt]; `color` keeps a picture out of the engraver's hands.
+// They stand in this order so that every column opens with a picture, whether there are two or three.
 
 import { gregorianToJdn as G, julianToJdn as J } from '../cal/math.js';
 
@@ -22,6 +23,19 @@ export const FACTS = [
     text: 'Among the Akan of Ghana a child is named for the weekday it arrives on. A Kwame is a Saturday, a Kwabena a Tuesday. <span class="sc">Kofi Annan</span> was a Friday, and the count on this page agrees.',
     go: G(1938, 4, 8), with: ['akan'], label: '8 April 1938',
     src: [['Wikipedia, Akan names', 'https://en.wikipedia.org/wiki/Akan_names']],
+  },
+  {
+    title: 'One April, three months',
+    text: 'The Mysteries of Eleusis took patience: the small ones came in Anthesterion, the great ones in Boedromion, seven months later. In the spring of 303 BC <span class="sc">Demetrius the Besieger</span> wrote ahead that he wanted all of them on arrival. It was Mounichion. So Athens voted that it was Anthesterion, held the small ones, voted that it was Boedromion, and held the great ones. Only the torchbearer objected. The coin is the king’s, and the man on it is Poseidon, taking aim.',
+    img: ['demetrius', 640, 590, 'Silver coin of King Demetrius: Poseidon striding, his trident raised to throw.'],
+    go: J(-302, 4, 4), with: ['attic'], label: '1 Mounichion 303 BC',
+    src: [['Plutarch, Life of Demetrius', 'https://www.gutenberg.org/ebooks/674']],
+  },
+  {
+    title: 'Tokyo was on time',
+    text: 'By the old count the Games are due in 2025, in 2029, and so on. The revival of 1896 came a year early, and so has every one since, with one exception. Tokyo had to postpone its Games of 2020 because of the epidemic. They opened on 23 July 2021, in the first summer of the 700th Olympiad, on the eve of the second full Moon after the solstice, which is when Olympia used to hold them. Nobody had planned it.',
+    go: G(2021, 7, 24), with: ['attic'], label: '24 July 2021',
+    src: [['Greek Ministry of Culture', 'https://olympicgames.culture.gov.gr/en/glossary.html'], ['Wikipedia, Olympiad', 'https://en.wikipedia.org/wiki/Olympiad']],
   },
   {
     title: 'The October Revolution, 7 November',
@@ -60,11 +74,22 @@ export const FACTS = [
     src: [['Wikipedia, Tibetan calendar', 'https://en.wikipedia.org/wiki/Tibetan_calendar']],
   },
   {
+    title: 'Copied, with one day too many',
+    text: 'The Greeks evened out Moon and Sun by adding ninety days in eight years. Rome liked the idea and copied it. What Rome forgot was that its own year was a day longer to begin with, because <span class="sc">Numa</span> had put one in for luck, odd numbers being dear to the gods. After eight years the calendar was eight days over. The cure was to leave out twenty-four days every twenty-four years, and it might have worked, if the priests had not had friends among the tax collectors, who liked some years long and others short.',
+    src: [['Macrobius, Saturnalia 1.13 and 1.14 (in Latin)', 'https://la.wikisource.org/wiki/Saturnalia/I']],
+  },
+  {
     title: 'The only one from before Cæsar',
     text: 'This was painted on a wall at Antium between 84 and 55 BC, and is the oldest Roman calendar we have. Twelve columns, one for each month, and a thirteenth for the month the priests slipped in when they saw fit. Down the side of each run the letters A to H, over and over. That is the week: eight days, and then the market.',
     img: ['fasti', 760, 393, 'Drawing of the painted calendar of Antium, thirteen columns of letters and abbreviations.'],
     go: J(-54, 1, 1), with: ['roman'], label: '55 BC',
     src: [['Wikipedia, Fasti Antiates Maiores', 'https://en.wikipedia.org/wiki/Fasti_Antiates_Maiores'], ['Wikipedia, Eight-day week', 'https://en.wikipedia.org/wiki/Eight-day_week']],
+  },
+  {
+    title: 'The longest year',
+    text: 'Before Cæsar’s calendar could start, the old one had to catch up with the Sun. The year 46 BC was given 445 days. <span class="sc">Macrobius</span> called it the last year of confusion, which was optimistic.',
+    go: J(-44, 1, 1), with: ['roman', 'julian'], label: '1 January 45 BC',
+    src: [['Wikipedia, Julian calendar', 'https://en.wikipedia.org/wiki/Julian_calendar']],
   },
   {
     title: 'A week of thirty-seven days',
@@ -74,10 +99,10 @@ export const FACTS = [
     src: [['Wikipedia, Soviet calendar', 'https://en.wikipedia.org/wiki/Soviet_calendar']],
   },
   {
-    title: 'The longest year',
-    text: 'Before Cæsar’s calendar could start, the old one had to catch up with the Sun. The year 46 BC was given 445 days. <span class="sc">Macrobius</span> called it the last year of confusion, which was optimistic.',
-    go: J(-44, 1, 1), with: ['roman', 'julian'], label: '1 January 45 BC',
-    src: [['Wikipedia, Julian calendar', 'https://en.wikipedia.org/wiki/Julian_calendar']],
+    title: 'Fifteen seconds past midnight',
+    text: 'The new Moon of August 2097 is due in Beijing at midnight, give or take. By the arithmetic used here it comes fifteen seconds late, and the seventh month starts on the 8th. The Hong Kong Observatory prints the 7th. It depends on how much the Earth slows down until then, and nobody knows that.',
+    go: G(2097, 8, 8), with: ['chinese', 'korean'], label: '8 August 2097',
+    src: [['Hong Kong Observatory, 2097', 'https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2097e.txt']],
   },
   {
     title: 'Clocks have been let off the leash',
@@ -86,10 +111,9 @@ export const FACTS = [
     src: [['Wikipedia, Leap second', 'https://en.wikipedia.org/wiki/Leap_second'], ['Euronews', 'https://www.euronews.com/next/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027']],
   },
   {
-    title: 'Fifteen seconds past midnight',
-    text: 'The new Moon of August 2097 is due in Beijing at midnight, give or take. By the arithmetic used here it comes fifteen seconds late, and the seventh month starts on the 8th. The Hong Kong Observatory prints the 7th. It depends on how much the Earth slows down until then, and nobody knows that.',
-    go: G(2097, 8, 8), with: ['chinese', 'korean'], label: '8 August 2097',
-    src: [['Hong Kong Observatory, 2097', 'https://www.hko.gov.hk/en/gts/time/calendar/text/files/T2097e.txt']],
+    title: 'Born under Heart Disease',
+    text: 'About 550 <span class="sc">Varāhamihira</span> of Ujjain listed the signs of the zodiac under names that Sanskrit cannot explain: Kriya, Tāvuri, Jituma, Leya. In Greek they are <i>krios, tauros, didymoi,</i> and <i>leon.</i> The water bearer, <i>hydrochoos,</i> had come out as Hṛdroga, which means heart disease. He made no secret of the source. The Greeks are foreigners, he wrote elsewhere, but this science flourishes among them, and so they are honored like sages.',
+    src: [['Wikipedia, Brihat Jataka', 'https://en.wikipedia.org/wiki/Brihat_Jataka'], ['Hṛdroga', 'https://www.wisdomlib.org/definition/hridroga'], ['Kern’s translation, 1870', 'https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/art-xiiithe-brhatsanhita-or-complete-system-of-natural-astrology-of-varahamihira/A342FD1B4CABAC3036B5DF87EA4777E6']],
   },
   {
     title: 'An odometer turns over',
@@ -98,17 +122,24 @@ export const FACTS = [
     src: [['Wikipedia, Long Count', 'https://en.wikipedia.org/wiki/Mesoamerican_Long_Count_calendar']],
   },
   {
-    title: 'Thirteen days to the page',
-    text: 'The Aztec priest looked up a birth in a book like this one. Two hundred and sixty days, twenty pages, and on each a god in charge and thirteen day-signs round the edge. The first two pages of the Codex Borbonicus are missing, so that those born under them had to be told something else.',
-    img: ['borbonicus', 640, 625, 'Page 13 of the Codex Borbonicus: the goddess Tlazolteotl, with the thirteen days in her charge along two edges.', 'color'],
-    go: J(1507, 2, 1), with: ['aztec'], label: '1507',
-    src: [['Wikipedia, Codex Borbonicus', 'https://en.wikipedia.org/wiki/Codex_Borbonicus']],
+    title: 'Shiva, with a Greek caption',
+    text: '<span class="sc">Kanishka</span> ruled from the Oxus to the Ganges around the year 130. On the front of this coin he stands at an altar in riding boots. On the back is a god with four arms whom an Indian would have called Shiva, and the caption, in Greek letters, calls him Oesho. Dates were written in the same spirit. When a hall was endowed at Mathura for the feeding of Brahmins, in the year 28 of the king’s era, the stone said it was the first of Gorpiaios, a month from Macedon.',
+    img: ['kanishka', 760, 412, 'Both sides of a gold coin: King Kanishka at an altar, and a god with four arms and a halo.', 'color'],
+    go: J(154, 7, 31), with: ['macedonian', 'hindu'], label: '1 Gorpiaios 154',
+    src: [['Epigraphia Indica 21', 'https://jainqq.org/explore/032575/75'], ['The Met', 'https://www.metmuseum.org/art/collection/search/39385']],
   },
   {
     title: 'Watches that lose forty minutes',
     text: 'A day on Mars is 39 minutes and 35 seconds longer than ours, and a rover works when its own Sun is up. In 2004 the people driving two of them moved to Martian time and came in forty minutes later every day. Several wore a mechanical watch that a watchmaker had been persuaded to spoil.',
     go: G(2004, 1, 4), with: ['mars'], label: '4 January 2004',
     src: [['Wikipedia, Timekeeping on Mars', 'https://en.wikipedia.org/wiki/Timekeeping_on_Mars']],
+  },
+  {
+    title: 'Thirteen days to the page',
+    text: 'The Aztec priest looked up a birth in a book like this one. Two hundred and sixty days, twenty pages, and on each a god in charge and thirteen day-signs round the edge. The first two pages of the Codex Borbonicus are missing, so that those born under them had to be told something else.',
+    img: ['borbonicus', 640, 625, 'Page 13 of the Codex Borbonicus: the goddess Tlazolteotl, with the thirteen days in her charge along two edges.', 'color'],
+    go: J(1507, 2, 1), with: ['aztec'], label: '1507',
+    src: [['Wikipedia, Codex Borbonicus', 'https://en.wikipedia.org/wiki/Codex_Borbonicus']],
   },
   {
     title: 'Ten o’clock is midnight',
@@ -124,6 +155,19 @@ export const FACTS = [
     src: [['Computed here, tabular method', null]],
   },
   {
+    title: 'One treaty, two dates',
+    text: 'Athens and Sparta made peace twice, and never on the same day. The truce of 423 BC was agreed on 14 Elaphebolion in Athens, which was 12 Gerastios in Sparta. The peace of 421 was dated the 25th in Athens and the 27th in Sparta. Both cities began their months with the new Moon. <span class="sc">Thucydides,</span> who copied out both treaties, advises his readers to forget about dates and count summers and winters.',
+    go: J(-420, 4, 11), with: ['attic'], label: 'April 421 BC',
+    src: [['Thucydides 4.118 and 5.19', 'https://www.gutenberg.org/ebooks/7142']],
+  },
+  {
+    title: 'The Moon complains',
+    text: 'In 423 BC the chorus of <i>The Clouds</i> had a message for the Athenians from the Moon. She saves everybody a drachma a month in torches, and in return they shuffle her days about until nothing is right. The gods come home from a feast without their dinner, because it has been moved. When they are in mourning, Athens is pouring wine. On the city’s money she is the sliver behind the owl.',
+    img: ['owl', 620, 593, 'Silver coin of Athens: an owl, an olive twig, and between them a small crescent Moon.'],
+    go: J(-422, 3, 21), with: ['attic'], label: 'March 423 BC',
+    src: [['Aristophanes, The Clouds', 'https://www.gutenberg.org/ebooks/2562']],
+  },
+  {
     title: 'Four hundred days a year',
     text: 'Corals add a ridge a day and a band a year. In 1963 <span class="sc">John Wells</span> counted the ridges on Devonian corals and found about four hundred to the band. The year has hardly changed since. The days have been getting longer, because the Moon is dragging its feet, or rather ours.',
     src: [['Nature 197, 948', 'https://www.nature.com/articles/197948a0'], ['Paleontological Research Institution', 'https://www.priweb.org/blog-post/john-wells-and-coral-geochronometry']],
@@ -136,16 +180,16 @@ export const FACTS = [
     src: [['Wikipedia, Sequoyah', 'https://en.wikipedia.org/wiki/Sequoyah'], ['Wikipedia, Cherokee calendar', 'https://en.wikipedia.org/wiki/Cherokee_calendar']],
   },
   {
-    title: 'A program that takes it literally',
-    text: 'There is a small Unix program called sdate. It prints the date, as such programs do, except that it has never been told about October 1993.',
-    go: G(1993, 10, 1), with: ['september'], label: 'September 31, 1993',
-    src: [['df7cb.de', 'https://www.df7cb.de/projects/sdate/'], ['Wikipedia, Eternal September', 'https://en.wikipedia.org/wiki/Eternal_September']],
-  },
-  {
     title: 'Twitter’s early New Year',
     text: '29 December 2014 was a Monday, and a Monday belongs to the ISO year that owns its Thursday: 2015. Twitter’s servers put that year into an ordinary date stamp, and Android phones, suddenly a year out of date, were logged out.',
     go: G(2014, 12, 29), with: ['iso', 'gregorian'], label: '29 December 2014',
     src: [['Public Object', 'https://publicobject.com/2014/12/29/yyyy']],
+  },
+  {
+    title: 'A program that takes it literally',
+    text: 'There is a small Unix program called sdate. It prints the date, as such programs do, except that it has never been told about October 1993.',
+    go: G(1993, 10, 1), with: ['september'], label: 'September 31, 1993',
+    src: [['df7cb.de', 'https://www.df7cb.de/projects/sdate/'], ['Wikipedia, Eternal September', 'https://en.wikipedia.org/wiki/Eternal_September']],
   },
   {
     title: 'The year 2535',
@@ -167,9 +211,15 @@ export const FACTS = [
     src: [['Wikipedia, Julian day', 'https://en.wikipedia.org/wiki/Julian_day']],
   },
   {
+    title: 'Alexander edits the calendar',
+    text: 'Kings of Macedon did not go to war in Daisios. When this was pointed out to <span class="sc">Alexander</span> at the Granicus, in 334 BC, he had it announced that the month was Artemisios again. Two years later his seer promised that Tyre would fall before the month was out. The soldiers laughed, because it was the last day. The king had it counted as the third from the end, attacked, and took the city with two days to spare.',
+    go: J(-333, 5, 22), with: ['macedonian'], label: 'May 334 BC',
+    src: [['Plutarch, Life of Alexander', 'https://www.gutenberg.org/ebooks/674']],
+  },
+  {
     title: 'The first computer was a calendar',
-    text: 'The Antikythera mechanism, two thousand years old, turned a bronze Sun and Moon round the zodiac and kept 235 months on a spiral. Its outer ring was long thought to have 365 holes, for the Egyptian year. Recent counts make it 354, for the Moon.',
-    src: [['Wikipedia, Antikythera mechanism', 'https://en.wikipedia.org/wiki/Antikythera_mechanism']],
+    text: 'The Antikythera mechanism, two thousand years old, turned a bronze Sun and Moon round the zodiac and kept 235 months on a spiral, under the names they went by in Corinth. A small dial at the back said which Games were due. The outer ring was long thought to have 365 holes, for the Egyptian year. Recent counts make it 354, for the Moon.',
+    src: [['Nature 454, 614', 'https://www.nature.com/articles/nature07130'], ['Wikipedia, Antikythera mechanism', 'https://en.wikipedia.org/wiki/Antikythera_mechanism']],
   },
   {
     title: 'Clockwise is a northern habit',
@@ -190,8 +240,11 @@ export const MOMENTS = [
   { jdn: 347998, label: 'Hebrew year 1, 3761 BC' },
   { jdn: 584283, label: 'Maya creation, 3114 BC' },
   { jdn: 588466, label: 'Kali Yuga begins, 3102 BC' },
-  { jdn: 1448638, label: 'Era of Nabonassar, 747 BC' },
+  { jdn: J(-775, 7, 11), label: 'First Olympiad, 776 BC' },
   { jdn: J(-752, 4, 21), label: 'Rome is founded, 753 BC' },
+  { jdn: 1448638, label: 'Era of Nabonassar, 747 BC' },
+  { jdn: J(-431, 6, 27), label: 'Meton watches the solstice, 432 BC' },
+  { jdn: J(-322, 6, 11), label: 'Alexander dies, 323 BC' },
   { jdn: 1607923, label: 'Seleucid era, 311 BC' },
   { jdn: J(-44, 1, 1), label: 'Cæsar’s calendar starts, 45 BC' },
   { jdn: J(139, 7, 20), label: 'Sirius and New Year meet, AD 139' },

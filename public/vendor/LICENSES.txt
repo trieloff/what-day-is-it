@@ -37,13 +37,20 @@ Fonts (fonts/)
   Serif Tamil, Serif Tibetan, Sans Cherokee, Sans Coptic, Sans Cuneiform, Sans Egyptian Hieroglyphs,
   Sans Mayan Numerals, and Sans Mongolian, copyright The Noto Project Authors and Google Inc., and Serif
   JP, KR, and SC, copyright Adobe. The emblems on the coins are outlines from the same fonts, or drawn.
+  «Stoichedon» (attic.woff2) and «Year of the Greeks» (macedonian.woff2) are cut from Ysabeau with
+  tools/greek-fonts.py and stay under the same license.
 
 Data
   Stars: Yale Bright Star Catalogue, 5th edition, public domain.
   Coastlines: Natural Earth 1:110m, public domain.
+  The advice for each day of the Greek month: Hesiod, Works and Days 765 to 828, after the translation of
+  Hugh G. Evelyn-White (1914), public domain, shortened and put into other words.
 
 Pictures (img/)
-  All in the public domain, from Wikimedia Commons, cropped and, but for two, reduced to one color:
+  In the public domain, from Wikimedia Commons, cropped and, but for two, reduced to one color:
   Feb1712.jpg, Soviet calendar 1930 color.jpg, Roman-calendar.png, Codex Borbonicus (p. 13).jpg,
   Sequoyah.jpg (lithograph by Lehman and Duval), Clock Tower from Su Song's Book desmear.JPG,
   George Eastman 7.jpg (B. C. Forbes, New York, 1917).
+  Given to the public domain (CC0) by the museums, cropped, the first two reduced to one color:
+  Cleveland Museum of Art, 1929.911 (tetradrachm of Demetrius) and 1916.992 (tetradrachm of Athens);
+  The Metropolitan Museum of Art, 39385 (dinar of Kanishka).

@@ -579,7 +579,7 @@ export async function createSpace(host, hooks) {
     return pending || words.wiped;
   }
 
-  /** The coins, thirty-six on one sheet. */
+  /** The coins, all of them on one sheet. */
   const coinCell = (i) => {
     const [x, y] = [i % 6, Math.floor(i / 6)];
     return { u0: x / 6, u1: (x + 1) / 6, v0: 1 - (y + 1) / 6, v1: 1 - y / 6, aspect: 1 };

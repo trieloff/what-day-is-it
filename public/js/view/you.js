@@ -1,4 +1,4 @@
-// One date of birth, thirty-six opinions about it. All of it is worked out here;
+// One date of birth, thirty-eight opinions about it. All of it is worked out here;
 // nothing is sent, and nothing is kept.
 
 import { travel, todayJdn } from '../store.js';

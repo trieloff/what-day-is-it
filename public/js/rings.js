@@ -10,9 +10,9 @@ import {
 import { RULERS, dayFor, ownWeek, rules } from './data/week.js';
 
 /** These consult the Moon or walk day by day; they are the ones worth budgeting for. */
-export const HEAVY = new Set(['babylonian', 'hindu', 'tibetan', 'mongolian', 'chinese', 'korean', 'japanese']);
+export const HEAVY = new Set(['attic', 'macedonian', 'babylonian', 'hindu', 'tibetan', 'mongolian', 'chinese', 'korean', 'japanese']);
 /** A little air before each new family. */
-const GAP_BEFORE = new Set(['persian', 'roman', 'islamic', 'babylonian', 'hindu', 'chinese', 'eightday', 'aztec', 'jd', 'mars']);
+const GAP_BEFORE = new Set(['persian', 'roman', 'islamic', 'attic', 'hindu', 'chinese', 'eightday', 'aztec', 'jd', 'mars']);
 
 export const RINGS = ORDER.map((cal, i) => ({
   cal, id: cal.id, i, follows: ABOUT[cal.id].follows, heavy: HEAVY.has(cal.id),

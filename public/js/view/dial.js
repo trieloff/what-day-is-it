@@ -243,7 +243,7 @@ export function createDial(canvas, { onDrag, onPick, onBody, onHover, onRelease 
         const side = to > -from ? to : from;
         const rest = Math.abs(side) - coinRoom;
         if (rest <= 0) continue;
-        room = rest * RAD * r - 4;
+        room = rest * RAD * r - 9; // and leave the first of the month to its red letter
         mid = hand + Math.sign(side) * (coinRoom + rest / 2);
       }
       if (!bent(s.name, r, mid, size, ink, weight, room)) bent(s.short, r, mid, size, ink, weight, room);

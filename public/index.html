@@ -2,16 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>What day is it? Thirty-six calendars, one dial</title>
+<title>What day is it? Thirty-eight calendars, one dial</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="It depends on whom you ask. Thirty-six calendars on one dial, with the Earth as its hand: move through time, see which of them look up at the Sun, the Moon, or Mars, and step inside with a headset.">
+<meta name="description" content="It depends on whom you ask. Thirty-eight calendars on one dial, with the Earth as its hand: move through time, see which of them look up at the Sun, the Moon, or Mars, and step inside with a headset.">
 <meta name="theme-color" content="#17347d">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="What day is it?">
-<meta property="og:description" content="It depends on whom you ask. Thirty-six calendars on one dial, every one of them certain.">
+<meta property="og:description" content="It depends on whom you ask. Thirty-eight calendars on one dial, every one of them certain.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="/og.jpg">
+<meta property="og:url" content="https://what-day-is-it.minivelos.workers.dev/">
+<meta property="og:image" content="https://what-day-is-it.minivelos.workers.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A dial of thirty-eight calendar rings around the solar system, beside the question: What day is it?">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://what-day-is-it.minivelos.workers.dev/">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/ysabeau.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css">
@@ -25,6 +30,8 @@
 <link rel="modulepreload" href="/js/cal/index.js">
 <link rel="modulepreload" href="/js/cal/solar.js">
 <link rel="modulepreload" href="/js/cal/lunar.js">
+<link rel="modulepreload" href="/js/cal/crescent.js">
+<link rel="modulepreload" href="/js/cal/greek.js">
 <link rel="modulepreload" href="/js/cal/eastasian.js">
 <link rel="modulepreload" href="/js/cal/indic.js">
 <link rel="modulepreload" href="/js/cal/counts.js">
@@ -37,7 +44,7 @@
 <body>
 <a class="skip" href="#written">Skip the dial</a>
 <header class="top">
-  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="4.2"/><path d="M12 0v9"/></svg>Thirty-six dates</a>
+  <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="4.2"/><path d="M12 0v9"/></svg>Thirty-eight dates</a>
   <nav aria-label="Sections">
     <a href="#written">Written out</a>
     <a href="#you">Your birthdays</a>
@@ -56,13 +63,13 @@
     <div id="panel" class="panel" aria-live="off">
       <div class="story">
         <h1>What day is&nbsp;it?</h1>
-        <p>It depends on whom you ask. Here are thirty&#8209;six calendars, every one of them certain.</p>
+        <p>It depends on whom you ask. Here are thirty&#8209;eight calendars, every one of them certain.</p>
         <noscript><p>The dial is drawn by your browser, and needs JavaScript to do it.</p></noscript>
       </div>
     </div>
 
     <div class="centre" id="centre">
-      <canvas id="dial" tabindex="0" role="img" aria-label="Thirty-six concentric calendar rings around the solar system. Arrow keys move time by a day, up and down by a month, Page Up and Page Down by a year. The same dates are listed beside the dial."></canvas>
+      <canvas id="dial" tabindex="0" role="img" aria-label="Thirty-eight concentric calendar rings around the solar system. Arrow keys move time by a day, up and down by a month, Page Up and Page Down by a year. The same dates are listed beside the dial."></canvas>
       <div class="corner tl" id="moon"></div>
       <div class="corner tr" id="season"></div>
       <div class="corner bl"><div id="ruler"></div><button type="button" id="measured" class="quiet small" aria-pressed="false">True distances</button></div>
@@ -82,7 +89,7 @@
         <div id="bodies" role="group" aria-label="Which calendars look up at"></div>
         <div id="body-note" hidden></div>
       </div>
-      <div id="dates" class="dates" role="group" aria-label="The same day in thirty-six calendars"></div>
+      <div id="dates" class="dates" role="group" aria-label="The same day in thirty-eight calendars"></div>
       <p class="key" aria-hidden="true"><span><i class="swatch sun"></i>Sun</span><span><i class="swatch moon"></i>Moon</span><span><i class="swatch both"></i>both</span><span><i class="swatch count"></i>neither</span><span><i class="swatch mars"></i>Mars</span></p>
     </div>
   </section>
@@ -127,7 +134,7 @@
 
   <section id="family" class="family-section">
     <h2>Who had it from whom</h2>
-    <p class="lede">Most calendars are second-hand. Two rivers supplied nearly all of them: the Nile sent the solar year to Rome, and the Euphrates sent the leap month to Jerusalem. China, Mesoamerica, and Java made their own. The rest are improvements.</p>
+    <p class="lede">Most calendars are second-hand. Two rivers supplied nearly all of them: the Nile sent the solar year to Rome, and the Euphrates sent the leap month to Jerusalem. What traveled farther usually went by way of the Greeks, who kept a copy and put their own names on it. Rome had its leap month from them, and India its zodiac. China, Mesoamerica, and Java made their own. The rest are improvements.</p>
     <div class="family-wrap">
       <div id="family-chart" class="scroller" tabindex="0" role="group" aria-label="Family chart, scrollable"></div>
       <div id="family-note" class="family-note"></div>
@@ -175,13 +182,14 @@
     <h2>How the dates are worked out</h2>
     <div class="columns">
       <p>Everything is computed in your browser, from one running day count. The arithmetic follows <span class="sc">Edward Reingold</span> and <span class="sc">Nachum Dershowitz</span>, <i>Calendrical Calculations,</i> fourth edition, and has been checked against their own published program on 404 days between 4714 BC and 3501, with 517 more for the Tamil months. New Moons, solstices, planets, and the sunsets of Babylon and Chennai come from <span class="sc">Don Cross</span>’s Astronomy Engine. Where a new Moon falls so close to midnight that programs disagree about the Chinese month, the tables of the Hong Kong Observatory decide.</p>
-      <p>A day here runs from midnight to midnight, Universal Time. Hebrew, Islamic, and Babylonian days begin at sunset; the date shown is the one that holds in daylight. The Islamic calendar is the tabular one. The Hindu calendars follow the <i>Sūrya Siddhānta</i> with sunrise at Ujjain, and a printed almanac from another city may differ by a day. The Bengali calendar is that of Bangladesh, the Tibetan that of the Phugpa school, and the Mongolian that of <span class="sc">Ishbaljir,</span> with the constants published by <span class="sc">Svante Janson.</span></p>
+      <p>A day here runs from midnight to midnight, Universal Time. Hebrew, Islamic, Babylonian, and Greek days begin at sunset; the date shown is the one that holds in daylight. The Islamic calendar is the tabular one. The Hindu calendars follow the <i>Sūrya Siddhānta</i> with sunrise at Ujjain, and a printed almanac from another city may differ by a day. The Bengali calendar is that of Bangladesh, the Tibetan that of the Phugpa school, and the Mongolian that of <span class="sc">Ishbaljir,</span> with the constants published by <span class="sc">Svante Janson.</span></p>
+      <p>In Athens the month starts here with the crescent as seen from the Acropolis, and the year with the first such month after the solstice. That is how the astronomers would have had it. What the magistrates did instead cannot be computed, but where antiquity recorded an Athenian date together with something datable, the page is right to within three days. The Macedonian months are those of Babylon under the names Alexander’s successors gave them. The advice for the day is <span class="sc">Hesiod</span>’s, from the end of <i>Works and Days.</i></p>
       <p>The oddities needed less mathematics and more reading. Kodak and the ’Pataphysicians cut up the Gregorian year in their own ways, and Sweden is Julian with the accident of 1700 to 1712 built in. The Cherokee months are the twelve European ones under Cherokee names. The market days of Rome run on from a list written on a wall at Pompeii. Mars keeps the time of its own prime meridian after <span class="sc">Allison</span> and <span class="sc">McEwen,</span> with <span class="sc">Gangale</span>’s months, and is given the sol that is under way at noon in Greenwich.</p>
       <p>Every calendar has been run backwards and forwards without mercy, so the page will quote you a French Republican date for the fall of Troy. The list marks those that were not in use at the time. Before 1645 China used average rather than true positions of the Sun, and real dates can be a day or a leap month away from the ones shown.</p>
       <p>The planets stand at their true angles. Their distances are ranked, not measured, because at true scale there is hardly room to see the Earth; the button beside the dial shows how little. Uranus and Neptune are missing because they were found too late to be given a weekday.</p>
     </div>
-    <p class="src">Sources: <a href="https://github.com/EdReingold/calendar-code2">calendar-code2</a>, <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, <a href="https://www.hko.gov.hk/en/gts/time/conversion.htm">Hong Kong Observatory</a>, <a href="https://www2.math.uu.se/~svantejs/papers/calendars/iceland.pdf">Svante Janson on the Icelandic calendar</a> and <a href="https://arxiv.org/abs/1401.6285">on the Tibetan and Mongolian ones</a>, <a href="https://www.giss.nasa.gov/tools/mars24/help/algorithm.html">NASA on telling the time on Mars</a>, <a href="https://dare.uva.nl/id/0281f463-9e7f-4ce7-b805-d4016dd5c429">Hunger and de Jong on the last cuneiform almanac</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9821873/">Šprajc and others on the 260-day count</a>, <a href="https://www.cambridge.org/core/journals/africa/article/abs/forty-days-the-akan-calendar/B35D42B8CA25279AF8D0894ADC26C372">Bartle on the Akan calendar</a>, <a href="https://www.ndl.go.jp/koyomi/e/">National Diet Library</a>, and the Wikipedia article on each calendar, above all those on the <a href="https://en.wikipedia.org/wiki/Mongolian_calendar">Mongolian</a> and the <a href="https://en.wikipedia.org/wiki/Cherokee_calendar">Cherokee</a> calendar and the <a href="https://en.wikipedia.org/wiki/Eight-day_week">eight-day week</a>. Type: Ysabeau by Christian Thalmann, and Noto.</p>
-    <p class="src">Pictures, all in the public domain and all by way of Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Feb1712.jpg">the almanac of 1712</a>, <a href="https://commons.wikimedia.org/wiki/File:Soviet_calendar_1930_color.jpg">the Soviet sheet for 1930</a>, <a href="https://commons.wikimedia.org/wiki/File:Roman-calendar.png">the wall at Antium</a>, <a href="https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._13).jpg">the Codex Borbonicus</a>, <a href="https://commons.wikimedia.org/wiki/File:Sequoyah.jpg">Sequoyah</a>, <a href="https://commons.wikimedia.org/wiki/File:Clock_Tower_from_Su_Song&#39;s_Book_desmear.JPG">the clock of Su Song</a>, and <a href="https://commons.wikimedia.org/wiki/File:George_Eastman_7.jpg">George Eastman</a>. Those in one color are printed in ours.</p>
+    <p class="src">Sources: <a href="https://github.com/EdReingold/calendar-code2">calendar-code2</a>, <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>, <a href="https://www.hko.gov.hk/en/gts/time/conversion.htm">Hong Kong Observatory</a>, <a href="https://www2.math.uu.se/~svantejs/papers/calendars/iceland.pdf">Svante Janson on the Icelandic calendar</a> and <a href="https://arxiv.org/abs/1401.6285">on the Tibetan and Mongolian ones</a>, <a href="https://www.giss.nasa.gov/tools/mars24/help/algorithm.html">NASA on telling the time on Mars</a>, <a href="https://dare.uva.nl/id/0281f463-9e7f-4ce7-b805-d4016dd5c429">Hunger and de Jong on the last cuneiform almanac</a>, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9821873/">Šprajc and others on the 260-day count</a>, <a href="https://www.cambridge.org/core/journals/africa/article/abs/forty-days-the-akan-calendar/B35D42B8CA25279AF8D0894ADC26C372">Bartle on the Akan calendar</a>, <a href="https://www.ndl.go.jp/koyomi/e/">National Diet Library</a>, <a href="https://www.wisdomlib.org/uploads/journals/acta-orie/vol-70-2009/5339-4679-15573.pdf">Falk and Bennett on Macedonian months in Gandhara</a>, <a href="https://es.wikisource.org/wiki/Almagesto:_Libro_VII_-_Cap%C3%ADtulo_03">Ptolemy on the star dates of Timocharis</a> (in Spanish), and the Wikipedia article on each calendar, above all those on the <a href="https://en.wikipedia.org/wiki/Mongolian_calendar">Mongolian</a> and the <a href="https://en.wikipedia.org/wiki/Cherokee_calendar">Cherokee</a> calendar and the <a href="https://en.wikipedia.org/wiki/Eight-day_week">eight-day week</a>. Type: Ysabeau by Christian Thalmann, and Noto. The page itself is <a href="https://github.com/trieloff/what-day-is-it">on GitHub</a>, tests included.</p>
+    <p class="src">Pictures, all in the public domain, by way of Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Feb1712.jpg">the almanac of 1712</a>, <a href="https://commons.wikimedia.org/wiki/File:Soviet_calendar_1930_color.jpg">the Soviet sheet for 1930</a>, <a href="https://commons.wikimedia.org/wiki/File:Roman-calendar.png">the wall at Antium</a>, <a href="https://commons.wikimedia.org/wiki/File:Codex_Borbonicus_(p._13).jpg">the Codex Borbonicus</a>, <a href="https://commons.wikimedia.org/wiki/File:Sequoyah.jpg">Sequoyah</a>, <a href="https://commons.wikimedia.org/wiki/File:Clock_Tower_from_Su_Song&#39;s_Book_desmear.JPG">the clock of Su Song</a>, and <a href="https://commons.wikimedia.org/wiki/File:George_Eastman_7.jpg">George Eastman</a>. The coins lie in the <a href="https://www.clevelandart.org/art/1916.992">Cleveland Museum of Art</a> (Athens and <a href="https://www.clevelandart.org/art/1929.911">Demetrius</a>) and in <a href="https://www.metmuseum.org/art/collection/search/39385">The Met</a> (Kanishka), and both museums have given their pictures away. Those in one color are printed in ours.</p>
   </section>
 </main>
 

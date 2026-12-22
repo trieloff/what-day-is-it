@@ -19,7 +19,7 @@ http.createServer((req, res) => {
   const file = path.normalize(path.join(root, url.endsWith('/') ? `${url}index.html` : url));
   if (!file.startsWith(root) || path.basename(file) === '_headers') { res.writeHead(404).end(); return; }
   fs.readFile(file, (err, body) => {
-    if (err) { res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found'); return; }
+    if (err) { res.writeHead(404, { 'Content-Type': types['.html'] }).end(fs.readFileSync(path.join(root, '404.html'))); return; }
     res.setHeader('Content-Type', types[path.extname(file)] || 'application/octet-stream');
     res.setHeader('Cache-Control', 'no-cache');
     for (const r of rules) if (r.match.test(url)) r.set.filter(([k]) => k !== 'Cache-Control').forEach(([k, v]) => res.setHeader(k, v));

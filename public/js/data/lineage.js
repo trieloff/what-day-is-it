@@ -1,7 +1,7 @@
 // Who got what from whom.
 //
 // Lanes run top to bottom in the family chart. `ghost` lanes are ancestors that
-// are not among the thirty-six but without which the arrows make no sense.
+// are not among the thirty-eight but without which the arrows make no sense.
 // Dates are astronomical years; `fuzzy` marks a beginning nobody can date.
 
 import { ABOUT } from './about.js';
@@ -26,15 +26,12 @@ export const LANES = [
   { id: 'egyptian', group: 'Nile', fuzzy: true },
   { id: 'coptic', group: 'Nile' },
   { id: 'ethiopian', group: 'Nile', fuzzy: true },
-  { id: 'zoroastrian', ghost: 'Zoroastrian', group: 'Persia', span: [-450, null], fuzzy: true, follows: 'sun', note: 'The Persians met the Egyptian year when they ruled Egypt, and named its months and days for their own divinities.' },
-  { id: 'armenian', group: 'Persia' },
-  { id: 'jalali', ghost: 'Jalali', group: 'Persia', span: [1079, 1925], follows: 'sun', note: 'Drawn up at Isfahan for Sultan Malik-Shah by a committee that included <span class="sc">Omar Khayyam.</span>' },
-  { id: 'persian', group: 'Persia' },
-  { id: 'islamic', group: 'Arabia' },
-  { id: 'arabian', ghost: 'Old Arabian', group: 'Arabia', span: [400, 632], fuzzy: true, follows: 'both', note: 'Probably lunar with a leap month now and then. How it worked is disputed, because it was abolished before anyone wrote it down.' },
-  { id: 'hebrew', group: 'Babylon' },
+  { id: 'attic', group: 'Greece', fuzzy: true },
+  { id: 'greek', ghost: 'Greek astronomy', group: 'Greece', span: [-431, 641], follows: 'both', note: 'From <span class="sc">Meton,</span> in Athens, to the Arab conquest of Alexandria. The astronomers borrowed their months from Athens, their year from Egypt, and the records of old eclipses from Babylon. Everybody else then borrowed from the astronomers.' },
+  { id: 'macedonian', group: 'Greece', fuzzy: true },
   { id: 'babylonian', group: 'Babylon', fuzzy: true },
   { id: 'nippur', ghost: 'Nippur', group: 'Babylon', span: [-2600, -1750], fuzzy: true, follows: 'both', note: 'The Sumerian calendar of the city of Nippur, attested from about 2600 BC.' },
+  { id: 'hebrew', group: 'Babylon' },
   { id: 'hindu', group: 'India', fuzzy: true },
   { id: 'tamil', group: 'India', fuzzy: true },
   { id: 'bengali', group: 'India' },
@@ -44,6 +41,12 @@ export const LANES = [
   { id: 'korean', group: 'China' },
   { id: 'japanese', group: 'China' },
   { id: 'balinese', group: 'Java', fuzzy: true },
+  { id: 'zoroastrian', ghost: 'Zoroastrian', group: 'Persia', span: [-450, null], fuzzy: true, follows: 'sun', note: 'The Persians met the Egyptian year when they ruled Egypt, and named its months and days for their own divinities.' },
+  { id: 'armenian', group: 'Persia' },
+  { id: 'jalali', ghost: 'Jalali', group: 'Persia', span: [1079, 1925], follows: 'sun', note: 'Drawn up at Isfahan for Sultan Malik-Shah by a committee that included <span class="sc">Omar Khayyam.</span>' },
+  { id: 'persian', group: 'Persia' },
+  { id: 'islamic', group: 'Arabia' },
+  { id: 'arabian', ghost: 'Old Arabian', group: 'Arabia', span: [400, 632], fuzzy: true, follows: 'both', note: 'Probably lunar with a leap month now and then. How it worked is disputed, because it was abolished before anyone wrote it down.' },
   { id: 'akan', group: 'West Africa', fuzzy: true },
   { id: 'olmec', ghost: '260-day count', group: 'Mesoamerica', span: [-1000, -300], fuzzy: true, follows: 'count', note: 'Buildings along the Gulf coast were lined up with sunrises 260 days apart by about 1000 BC. The oldest written date, 7 Deer, is some seven centuries younger.' },
   { id: 'maya', group: 'Mesoamerica' },
@@ -53,9 +56,17 @@ export const LANES = [
 /** kind 'line' = direct descent, 'loan' = something borrowed. `at` = when it happened. */
 export const LINKS = [
   { from: 'nippur', to: 'babylonian', at: -1750, kind: 'line', what: 'Months from crescent to crescent, and a thirteenth when needed' },
-  { from: 'babylonian', to: 'hebrew', at: -540, kind: 'line', what: 'The month names, learned in exile; later the leap-month cycle and the length of the month' },
-  { from: 'babylonian', to: 'hindu', at: 300, kind: 'loan', what: 'Zodiac, planetary week, and better numbers, by way of Greek astronomy' },
-  { from: 'babylonian', to: 'julian', at: 50, kind: 'loan', what: 'The nineteen-year cycle, borrowed through Greece and used for finding Easter' },
+  { from: 'babylonian', to: 'hebrew', at: -540, kind: 'line', what: 'The month names, learned in exile; later the leap-month cycle' },
+  { from: 'babylonian', to: 'macedonian', at: -311, kind: 'line', what: 'The months themselves. Only the names were changed' },
+  { from: 'macedonian', to: 'babylonian', at: -280, kind: 'loan', what: 'Years that go on counting when the king dies' },
+  { from: 'babylonian', to: 'greek', at: -330, kind: 'loan', what: 'Four centuries of eclipses, the zodiac, and sixty minutes to the degree' },
+  { from: 'egyptian', to: 'greek', at: -280, kind: 'loan', what: 'A year of 365 days that never varies, for long subtractions' },
+  { from: 'attic', to: 'greek', at: -431, kind: 'line', what: 'Meton’s nineteen years, and the names of the months, which astronomers used far from Athens' },
+  { from: 'attic', to: 'roman', at: -450, kind: 'loan', what: 'The leap month, and the habit of counting days backward: the tenth, then the ninth, «as the Athenians used to say,» explains Macrobius' },
+  { from: 'greek', to: 'julian', at: 270, kind: 'loan', what: 'The nineteen-year cycle, for finding Easter' },
+  { from: 'greek', to: 'hebrew', at: 359, kind: 'loan', what: 'The length of the average month, which Ptolemy had from Hipparchus, and he from Babylon' },
+  { from: 'greek', to: 'hindu', at: 150, kind: 'loan', what: 'The zodiac with its Greek names, the planets’ week, and a textbook known in India as the Roman one' },
+  { from: 'macedonian', to: 'hindu', at: 50, kind: 'loan', what: 'Month names, for a while: a hall for feeding Brahmins at Mathura was endowed on the first of Gorpiaios' },
   { from: 'egyptian', to: 'zoroastrian', at: -450, kind: 'line', what: 'Twelve months of thirty days and five over' },
   { from: 'egyptian', to: 'coptic', at: -25, kind: 'line', what: 'Everything, plus a leap day' },
   { from: 'egyptian', to: 'julian', at: -44, kind: 'loan', what: 'A solar year of 365¼ days, carried to Rome by Sosigenes of Alexandria' },
@@ -105,5 +116,7 @@ export function kin(id) {
   const walk = (x, set, a, b) => LINKS.forEach((l) => { if (l[a] === x && !set.has(l[b])) { set.add(l[b]); walk(l[b], set, a, b); } });
   walk(id, up, 'to', 'from');
   walk(id, down, 'from', 'to');
+  up.delete(id); // Babylon and Macedon taught each other
+  down.delete(id);
   return { up, down };
 }

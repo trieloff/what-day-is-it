@@ -7,7 +7,7 @@ import { jdnToGregorian } from '../cal/math.js';
 import { ABOUT } from '../data/about.js';
 import { FACTS } from '../data/facts.js';
 import {
-  el, $, typo, away, MONTHS, loose,
+  el, $, typo, away, words, MONTHS, loose,
 } from '../ui.js';
 import { openCalendar, standing, gregorianLabel } from './stage.js';
 import { coin } from './coin.js';
@@ -31,13 +31,14 @@ const LARGE = {
   pataphysical: (s) => s.brief.replace(/ \d+ E\.P\.$/, ''),
   mars: (s) => s.brief,
 };
-/** Long ones get a tile of double width, and Mongolian, which hangs, one of double height. */
-const WIDE = new Set(['tibetan', 'hindu', 'japanese', 'maya', 'roman', 'soviet', 'korean', 'tamil', 'french', 'babylonian', 'balinese']);
-// Thirty-six tiles, eleven of them wide and one tall, make forty-eight squares, which
-// come out even in 2, 3, 4, 6, and 8 columns.
+/** Long ones get a tile of double width. Two get one of double height: Mongolian hangs, and Attic is a stone slab. */
+const WIDE = new Set(['tibetan', 'hindu', 'soviet', 'maya', 'roman', 'tamil', 'babylonian', 'macedonian']);
+const TALL = new Set(['mongolian', 'attic']);
+// Thirty-eight tiles, eight of them wide and two tall, make forty-eight squares, which
+// come out even in 2, 4, 6, and 8 columns.
 /** The order on the wall: metals mixed, so that no corner is all gold. */
 const WALL = ['ethiopian', 'hebrew', 'mongolian', 'maya', 'gregorian', 'chinese', 'bengali', 'jd', 'soviet', 'islamic', 'coptic', 'balinese', 'hindu', 'mars', 'cherokee', 'armenian',
-  'aztec', 'japanese', 'persian', 'september', 'roman', 'babylonian', 'pataphysical', 'akan', 'tibetan', 'egyptian', 'swedish', 'tamil', 'eightday', 'fixed', 'korean', 'iso', 'julian', 'french', 'ce', 'icelandic'];
+  'attic', 'aztec', 'japanese', 'persian', 'september', 'roman', 'macedonian', 'pataphysical', 'akan', 'tibetan', 'egyptian', 'swedish', 'tamil', 'eightday', 'fixed', 'korean', 'babylonian', 'iso', 'julian', 'french', 'ce', 'icelandic'];
 
 export function createWritten() {
   const host = $('#wall');
@@ -52,7 +53,7 @@ export function createWritten() {
     const main = el('span.main-line', { translate: 'no' });
     const sub = el('span.sub', { translate: 'no' });
     const button = el('button', { type: 'button', on: { click: () => openCalendar(id, { scroll: true }) } }, el('span.who', {}, coin(id), cal.name), big, main, sub);
-    const cell = el(`li.tile.${ABOUT[id].follows}${WIDE.has(id) ? '.wide' : ''}${id === 'mongolian' ? '.tall' : ''}`, { data: { id } }, button);
+    const cell = el(`li.tile.${ABOUT[id].follows}${WIDE.has(id) ? '.wide' : ''}${TALL.has(id) ? '.tall' : ''}`, { data: { id } }, button);
     host.append(cell);
     cells.set(id, { cell, big, main, sub });
   }
@@ -97,7 +98,7 @@ export function createAhead() {
       else break;
     }
     if (!days.length) {
-      host.replaceChildren(el('li.none', {}, mine ? 'Nothing to celebrate for more than a year. Some calendars are like that.' : 'On this day none of the thirty-six had been invented, and nobody was late for anything.'));
+      host.replaceChildren(el('li.none', {}, mine ? 'Nothing to celebrate for more than a year. Some calendars are like that.' : `On this day none of the ${words(ORDER.length)} had been invented, and nobody was late for anything.`));
       return;
     }
     host.replaceChildren(...days.map(({ day: d, items }) => {

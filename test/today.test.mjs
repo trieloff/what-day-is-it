@@ -33,6 +33,9 @@ const expected = {
   roman: ['ante diem V Idus Decembres, 2779 AUC'],
   persian: ['1 Dey, SH 1405'],
   tibetan: ['13 mgo, me pho rta', '2153 or 1772 or 1000'],
+  // The Greeks.
+  attic: ['12 Poseideon, Ol. 701.2', 'dodekate, the twelfth', 'Hesiod: shear the sheep and set up the loom; it is better than the eleventh'],
+  macedonian: ['12 Audynaios, 2338 SE', 'Kislimu in Babylon, where it is still 2337'],
   // The ten that were asked for afterwards, or volunteered.
   cherokee: ['22 Vsgiyi 2026', 'scute 14'],
   eightday: ['G, 7 days to market at Pompeii', 'Inga, day of Mars and the lion'],
@@ -46,7 +49,7 @@ const expected = {
   tamil: ['7 Mārgaḻi, Parābhava', 'the day of Mars'],
 };
 
-test('all thirty-six calendars are listed', () => assert.deepEqual(Object.keys(expected).sort(), Object.keys(BY_ID).sort()));
+test('every calendar is listed', () => assert.deepEqual(Object.keys(expected).sort(), Object.keys(BY_ID).sort()));
 for (const [id, parts] of Object.entries(expected)) {
   test(`${id} on 22 December 2026`, () => {
     const got = flat(BY_ID[id].show(JDN));

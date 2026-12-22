@@ -1,11 +1,13 @@
 {
-  "name": "twenty-six-dates",
-  "version": "2.0.0",
-  "description": "An interactive 2D and WebXR explainer of thirty-six calendars and the sky they look up at, or do not.",
+  "name": "what-day-is-it",
+  "version": "3.0.0",
+  "description": "An interactive 2D and WebXR explainer of thirty-eight calendars and the sky they look up at, or do not.",
+  "homepage": "https://what-day-is-it.minivelos.workers.dev",
+  "repository": "github:trieloff/what-day-is-it",
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "start": "node tools/serve.mjs",
     "deploy": "cf deploy ./public"
   }
