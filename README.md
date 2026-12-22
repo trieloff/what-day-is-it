@@ -14,8 +14,8 @@ out who had it from whom, how many birthdays you have, and why Tuesday follows M
 
 There is no framework, no build step, and nothing to install: plain ES modules in `public/`, served as they are.
 
-    npm start                    # http://localhost:8765, with the production headers
-    npm test                     # a few seconds, needs Node 22 or later
+    npm start    # http://localhost:8765, with the production headers
+    npm test     # a few seconds, needs Node 22 or later
 
 Any host for static files will do. On Cloudflare:
 
@@ -48,8 +48,9 @@ first. Each is a Worker with a single file in it, `_redirects`, and a single lin
 * `oracle-*.test.mjs`: 404 days between 4714 BC and 3501 against Reingold and Dershowitz's own Lisp program.
 * `icu.test.mjs`: every day of the last and the present century against ICU. Where ICU and this engine disagree
   about a Chinese month, the new Moon is within minutes of midnight and the Hong Kong Observatory's tables decide.
-* `greek.test.mjs`: Athenian and Macedonian dates that somebody wrote down at the time, from the peace of Nicias to
-  the death of Proclus. The page is within three days of every one. Also the Olympic Games, from 776 BC.
+* `greek.test.mjs`: Athenian and Macedonian dates that somebody wrote down at the time, from Meton's solstice in
+  432 BC to the death of Proclus. The day is never more than three away from theirs. The month is the same one, except
+  where a leap month had been put elsewhere. Also the Olympic Games, from 776 BC.
 * `odd.test.mjs`: the Tamil months against the same Lisp program on 517 days, Mongolian and Tibetan New Years, leap
   months, and skipped days against Svante Janson's tables, Mars against NASA's worked example, and the rest against
   almanacs, inscriptions, and the statutes of the Collège de 'Pataphysique.

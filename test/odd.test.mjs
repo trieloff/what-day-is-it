@@ -144,6 +144,9 @@ test(`mars: ${M.landings.length} landings, arrivals, and losses`, () => {
   // row, and InSight a day of the month that its own sol count puts at 28.
   assert.deepEqual(wrong.map((w) => w.split(' ')[0]), ['ExoMars', 'InSight'], wrong.join('\n'));
 });
+test('mars: years before the first one have a minus sign, not a hyphen', () => {
+  assert.equal(main('mars', G(-400, 4, 7)), 'Sol Jovis, 26 Tula −1069');
+});
 test('mars: the year begins within two days of the northern equinox, 1953 to 2028', () => {
   for (const [my, y, m, d] of M.years) {
     const f = BY_ID.mars.fields(G(y, m, d));

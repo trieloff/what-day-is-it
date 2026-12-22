@@ -374,9 +374,10 @@ export const mars = {
     const { y, m, d } = this.fields(jdn);
     const ls = marsSeason(jdn);
     const landed = Math.floor(marsSolDate(jdn)) - 52304;
+    const date = `${d} ${DARIAN[m - 1]} ${y < 0 ? `−${-y}` : y}`;
     return {
-      main: `${SOLS[mod(d - 1, 7)]}, ${d} ${DARIAN[m - 1]} ${y}`,
-      brief: `${d} ${DARIAN[m - 1]} ${y}`,
+      main: `${SOLS[mod(d - 1, 7)]}, ${date}`,
+      brief: date,
       sub: [`Northern ${SEASON[div(ls, 90)]} on Mars, ${Math.round(ls)}° into its year${landed >= 0 ? `, and sol ${group(landed)} since Perseverance landed` : ''}`],
     };
   },
